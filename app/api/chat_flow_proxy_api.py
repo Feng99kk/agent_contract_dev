@@ -14,7 +14,7 @@ class ChatFlowProxyApi:
     def __init__(self):
         self.chat_flow_service = ChatFlowConfigService()
 
-    def call_chat_flow_api(self, data: Dict[str, Any]) -> Dict[str, Any]:
+    def call_chat_flow_api(self, data: Dict[str, Any],task_id=None) -> Dict[str, Any]:
         """
         调用聊天工作流API，执行指定工作流并返回结果
         :param data: 包含工作流参数的字典
@@ -58,7 +58,7 @@ class ChatFlowProxyApi:
             )
 
             # 执行工作流
-            execution_results = asyncio.run(engine.execute_workflow())
+            execution_results = asyncio.run(engine.execute_workflow(task_id))
 
             logger.info(f"✅ 工作流执行完结果: {execution_results}")
 

@@ -295,11 +295,19 @@ class WorkflowEngine:
         if not self.start_node:
             raise ValueError("工作流配置中未找到开始节点")
 
-    async def execute_node(self, node):
+    async def execute_node(self, node,task_id):
         """执行单个节点"""
         node_id = node['id']
         node_type = node['node_type']
         logger.info(f"当前节点:{node_id},节点类型node_type: {node_type}")
+
+        # 确保task_id非空再存入上下文（避免None值）
+        if task_id:
+            self.context.add_data('task_id', task_id)
+            logger.info(f"节点 {node_id} 存入task_id: {task_id}")
+        else:
+            logger.warning(f"节点 {node_id} 接收的task_id为空，跳过存储")
+
         # 获取或创建执行器
         executor_class = self.executor_registry.get(node_type)
         if not executor_class:
@@ -342,7 +350,7 @@ class WorkflowEngine:
 
         return next_nodes
 
-    async def execute_workflow(self):
+    async def execute_workflow(self,task_id=None):
         """执行工作流"""
         if not self.start_node:
             raise RuntimeError("未找到开始节点，无法执行工作流")
@@ -366,7 +374,7 @@ class WorkflowEngine:
             logger.info(f"🔄 执行节点: {node_id} ({current_node.get('label', '')})")
 
             # 执行当前节点
-            result = await self.execute_node(current_node)
+            result = await self.execute_node(current_node,task_id)
 
             if result:
                 results.append({

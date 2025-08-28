@@ -21,7 +21,12 @@ class ReportGeneratorStrategy(AIAgentStrategy):
         }
         logger.info(f"build the new params:{new_params}")
         chat_flow_proxy_api = ChatFlowProxyApi()
-        return chat_flow_proxy_api.call_chat_flow_api(new_params)
+        task_id = params.get('task_id')
+        show_think = params.get('show_think')
+        if show_think:
+            return chat_flow_proxy_api.call_chat_flow_api(new_params,task_id)
+        else:
+            return chat_flow_proxy_api.call_chat_flow_api(new_params)
     
     def build_params(self,predecessors_data):
           # 遍历predecessors_data中的所有值（不依赖键名）

@@ -38,6 +38,7 @@ class AgentNodeExecutor(NodeExecutor):
             'strategy': strategy,
             'prompt_setting': prompt_setting,
             'analysis_config': analysis_config,
+            'context': self.context.data,
             'predecessors_data': predecessors_data
         }
 

@@ -1,5 +1,7 @@
 import asyncio
 import logging
+from abc import ABC, abstractmethod
+
 from app.utils.data_handler import update_task_status
 
 logger = logging.getLogger(__name__)
@@ -15,7 +17,18 @@ class AIAgentStrategy():
         :param data: 输入数据  
         :return: 处理后的数据或结果  
         """  
-        pass  
+        pass
+
+    def update_task_status(self, params, extracted_content):
+        task_id = params.get('task_id')
+        show_think = params.get('show_think', False)
+        logger.info(f"show_think:{show_think}:,\r\ntask_id:{task_id},extracted_content:{extracted_content}")
+        if show_think:
+            logger.info("将思考过程写入redis消息队列中。。。。。。")
+            # 同步代码中调度异步函数：用 asyncio.run()
+            self.update_task(task_id, extracted_content)
+        else:
+            logger.info("在前端不显示思考内容！")
 
     def update_task(self,task_id,extracted_content):
         # 同步代码中调度异步函数：用 asyncio.run()
@@ -56,3 +69,10 @@ class AIAgentManager:
         """  
         return self.strategy.execute(data)
 
+class ApiStrategy(ABC):
+    """API调用策略接口"""
+
+    @abstractmethod
+    def execute(self, api_data):
+        """执行API调用"""
+        pass

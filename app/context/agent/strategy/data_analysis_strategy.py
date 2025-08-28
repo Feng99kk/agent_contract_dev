@@ -32,10 +32,8 @@ class DataAnalysisStrategy(AIAgentStrategy):
         chat_box_api = ChatBoxApi()
         analysis_result = chat_box_api.query_chat_box(wrap_param)
         extracted_content, filter_question = transfer_data(analysis_result)
-        task_id = params.get('task_id')
-        logger.info(f"DataAnalysisStrategy...task_id:{task_id},extracted_content:{extracted_content}")
         # 同步代码中调度异步函数：用 asyncio.run()
-        self.update_task(task_id, extracted_content)
+        self.update_task_status(params, extracted_content)
         return filter_question
     def build_params(self,predecessors_data):
           # 遍历predecessors_data中的所有值（不依赖键名）

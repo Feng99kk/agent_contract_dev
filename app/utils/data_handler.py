@@ -1,14 +1,13 @@
 import json
 import logging
 from datetime import datetime
-from typing import List, Dict
 from bson import ObjectId
 import redis.asyncio as redis
 from typing import List, Dict
 from contextlib import asynccontextmanager
+from app.config import Settings
 
 logger = logging.getLogger(__name__)
-
 
 # Redis 连接池（全局变量）
 redis_pool = None
@@ -25,7 +24,7 @@ async def lifespan(app):
 
     # 初始化 Redis 连接池
     redis_pool = redis.ConnectionPool.from_url(
-        "redis://localhost:6379/0",
+        Settings.REDIS_URL,
         decode_responses=True,
         max_connections=10
     )
@@ -46,6 +45,40 @@ async def lifespan(app):
     if redis_pool:
         await redis_pool.disconnect()
         logger.info("Redis connection closed")
+
+def get_redis_pool():
+    """处理应用启动和关闭事件"""
+    # 启动时初始化
+    logger.info("Initializing Redis connection...")
+
+    # 初始化 Redis 连接池
+    redis_pool = redis.ConnectionPool.from_url(
+        Settings.REDIS_URL,
+        decode_responses=True,
+        max_connections=Settings.REDIS_MAX_CONNECTIONS
+    )
+    return redis_pool
+
+async def get_redis_client() -> redis.Redis:
+    global redis_pool
+    if redis_pool is None:
+        logger.warning("Redis 连接池尚未初始化")
+        try:
+            redis_pool = redis.ConnectionPool.from_url(
+                Settings.REDIS_URL,
+                decode_responses=True,
+                max_connections=Settings.MAX_CONNECTIONS
+            )
+            redis_client = redis.Redis(connection_pool=redis_pool)
+            await redis_client.ping()
+            logger.info("Redis connection established successfully")
+            return redis_client
+        except Exception as e:
+            logger.error(f"Failed to connect to Redis: {e}")
+            raise  # 抛出异常，阻止应用启动
+    else:
+        return redis.Redis(connection_pool=redis_pool)
+
 
 def transfer_data(result):
     extracted_content = ""
@@ -98,18 +131,19 @@ def extract_after_delimiter(text, delimiter='</think>'):
         # 未找到分隔符，返回空字符串
         return "", text
 
+
 async def update_task_status(task_id, content):
-    redis_client = redis.Redis(connection_pool=redis_pool)
     extracted_contents = []
     extracted_contents.append({
-        "content":content
+        "content": content
     })
-    return  await update_task_extracted_content(redis_client,task_id,extracted_contents)
+    return await update_task_extracted_content(task_id, extracted_contents)
 
-async def update_task_extracted_content(redis_client, task_id: str, extracted_contents: List[Dict],
-                                         is_final: bool = False):
+
+async def update_task_extracted_content(task_id: str, extracted_contents: List[Dict],
+                                        is_final: bool = False):
     """更新Redis中任务状态的提取内容，修复编码和序列化问题"""
-    """更新Redis中任务状态的提取内容，修复编码和序列化问题"""
+    redis_client = await get_redis_client()
     # 获取当前任务状态
     current_status = await redis_client.get(f"task:{task_id}")
     if current_status:
@@ -174,6 +208,7 @@ async def update_task_extracted_content(redis_client, task_id: str, extracted_co
         f"sse:{task_id}",
         json.dumps(sse_payload, **json_options)
     )
+
 
 # 其他辅助方法（如_json_serializer）...
 def _json_serializer(obj):

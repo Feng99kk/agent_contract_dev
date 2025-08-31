@@ -13,7 +13,11 @@ from app.config import settings
 mongo_db_host = settings.MONGO_DB_HOST
 mongo_db_port = settings.MONGO_DB_PORT
 mongo_db_name = settings.MONGO_DB_NAME
-client = MongoClient(f'mongodb://{mongo_db_host}:{mongo_db_port}/{mongo_db_name}?authSource=admin&directConnection=true')
+mongo_db_user = settings.MONGO_DB_USER
+mongo_db_password = settings.MONGO_DB_PASSWORD
+client = MongoClient(f'mongodb://{mongo_db_user}:{mongo_db_password}@{mongo_db_host}:{mongo_db_port}/{mongo_db_name}?authSource=admin&directConnection=true')
+# client = MongoClient(f'mongodb://{mongo_db_host}:{mongo_db_port}/{mongo_db_name}?authSource=admin&directConnection=true')
+# 选择或创建数据库和集合
 # 选择或创建数据库和集合
 db = client[mongo_db_name]
 
@@ -34,7 +38,7 @@ def paginate_query(collection_name, ui_page, query={}):
   """
   if isinstance(ui_page, dict) and not ui_page:
     page_num = 1
-    page_size  = 10
+    page_size  = 10000
     ui_page["pageNum"] = page_num
     ui_page["pageSize"] = page_size
   else :
@@ -77,7 +81,7 @@ def build_model(model_obj, base_model_dict):
 # 初始化MongoDB连接
 def get_mongo_client():
     """获取MongoDB客户端实例"""
-    return MongoClient(os.getenv("MONGODB_URI", "mongodb://localhost:27017/"))
+    return MongoClient(settings.MONGO_URI)
 
 
 def close_mongo_connection():

@@ -11,7 +11,6 @@ from app.routers.llm_provider import LLMProviderRouter
 from app.routers.knowledge_file import KnowledgeFileRouter
 from app.routers.chat_flow_router import ChatFlowRouter
 from app.routers.vanna_training_router import VannaTrainingRouter
-from app.routers.workflow_router import WorkflowRouter
 from app.routers.agent_workflow_router import AgentWorkflowRouter
 
 import logging.config
@@ -58,7 +57,7 @@ app.include_router(LLMProviderRouter()._register_routes(), prefix="/api/v1/llm_p
 app.include_router(KnowledgeFileRouter()._register_routes(), prefix="/api/v1/kf")
 app.include_router(ChatFlowRouter()._register_routes(), prefix="/api/v1/chat")
 app.include_router(VannaTrainingRouter()._register_routes(), prefix="/api/v1/train")
-app.include_router(WorkflowRouter()._register_routes(), prefix="/api/v1/workflow")
+# app.include_router(WorkflowRouter()._register_routes(), prefix="/api/v1/workflow")
 app.include_router(AgentWorkflowRouter()._register_routes(), prefix="/api/v1/agents")
 # 健康检查端点
 @app.get("/health", tags=["health"])
@@ -83,4 +82,4 @@ async def root():
 
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=8000,workers=1, timeout_keep_alive=600 ,reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8018,workers=1, timeout_keep_alive=600 ,reload=True)

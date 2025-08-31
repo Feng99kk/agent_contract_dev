@@ -24,12 +24,61 @@ class WorkflowConfigRouter(BaseRouter):
         self.router = self._register_routes()
     def _register_routes(self):
         """注册所有路由处理方法"""
-        self.router.post("/queryWorkflowConfigList", response_model=Dict[str, Any])(self.query_workflow_config_list)
-        self.router.post("/findWorkflowConfigByParam", response_model=Dict[str, Any])(self.find_workflow_config_by_param)
-        self.router.post("/saveWorkflowConfig", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)(self.save_workflow_config)
-        self.router.post("/updateWorkflowConfig", response_model=ApiResponse)(self.update_workflow_config)
-        self.router.post("/deleteWorkflowConfig", response_model=ApiResponse)(self.delete_workflow_config)
-        self.router.post("/getWorkflowConfig", response_model=ApiResponse)(self.get_workflow_config)
+        # 分页查询工作流配置列表
+        self.router.post(
+            "/queryWorkflowConfigList",
+            response_model=ApiResponse,
+            summary="分页查询工作流配置列表",
+            description="分页查询系统中已配置的工作流列表，支持按名称、创建时间、状态等条件筛选",
+            tags=["工作流配置管理"]
+        )(self.query_workflow_config_list)
+
+        # 按参数查询工作流配置
+        self.router.post(
+            "/findWorkflowConfigByParam",
+            response_model=ApiResponse,
+            summary="按参数查询工作流配置",
+            description="根据指定参数（如配置ID、名称、类型）查询匹配的工作流配置信息",
+            tags=["工作流配置管理"]
+        )(self.find_workflow_config_by_param)
+
+        # 保存工作流配置
+        self.router.post(
+            "/saveWorkflowConfig",
+            response_model=ApiResponse,
+            status_code=status.HTTP_201_CREATED,
+            summary="保存工作流配置",
+            description="创建新的工作流配置，包括节点定义、流转规则、参数设置等信息",
+            tags=["工作流配置管理"]
+        )(self.save_workflow_config)
+
+        # 更新工作流配置
+        self.router.post(
+            "/updateWorkflowConfig",
+            response_model=ApiResponse,
+            summary="更新工作流配置",
+            description="修改已有的工作流配置信息，如节点参数、执行顺序、触发条件等",
+            tags=["工作流配置管理"]
+        )(self.update_workflow_config)
+
+        # 删除工作流配置
+        self.router.post(
+            "/deleteWorkflowConfig",
+            response_model=ApiResponse,
+            summary="删除工作流配置",
+            description="根据配置ID删除对应的工作流配置，删除后相关工作流无法执行",
+            tags=["工作流配置管理"]
+        )(self.delete_workflow_config)
+
+        # 获取工作流配置详情
+        self.router.post(
+            "/getWorkflowConfig",
+            response_model=ApiResponse,
+            summary="获取工作流配置详情",
+            description="根据配置ID查询工作流的完整配置信息，包括节点详情、关联资源等",
+            tags=["工作流配置管理"]
+        )(self.get_workflow_config)
+
         return self.router
 
     def build_param(self, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -66,11 +115,12 @@ class WorkflowConfigRouter(BaseRouter):
             #
             # # 转换为字典列表并返回结果
             dict_list = [self._to_dict(item) for item in queryset]
-            return {
-                "data": dict_list,
-                "page": ui_page,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list,
+                page= ui_page
+            )
         except Exception as e:
             logger.error(f"Error querying workflow config list: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to query workflow config list") from e
@@ -84,10 +134,11 @@ class WorkflowConfigRouter(BaseRouter):
             queryset = config_service.find_workflow_config_by_param(data)
             dict_list = [obj.to_dict() for obj in queryset]
             # logger.info(f"查询结果: {dict_list}")
-            return {
-                "data": dict_list,
-                "status": "success"
-            }
+            return ApiResponse(
+                status = 200,
+                message = "success",
+                data = dict_list  # data字段填充工作流详情
+            )
         except Exception as e:
             logger.error(f"Error finding workflow config by param: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to find workflow config by parameters") from e

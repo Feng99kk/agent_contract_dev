@@ -3,6 +3,7 @@
  
 import redis
 from app.utils.logger import log
+from app.config import settings
  
 """
 Redis数据格式
@@ -33,7 +34,7 @@ Redis数据格式
  
  
 class RedisUtils:
-    def __init__(self, host='localhost', port=6379, db=0, password=''):
+    def __init__(self, host='localhost', port=16379, db=0, password=''):
         """
             初始化Redis连接池
         :param host: 主机名
@@ -41,6 +42,8 @@ class RedisUtils:
         :param db: 数据库
         :param password: 密码
         """
+        host = settings.REDIS_HOST
+        port = settings.REDIS_PORT
         pool = redis.ConnectionPool(host=host, port=port, db=db, password=password, max_connections=None)
         self.rdb = redis.Redis(connection_pool=pool)
         self.logger = log()
@@ -368,3 +371,6 @@ class RedisUtils:
         :return: 成功移除的成员数量
         """
         return self.rdb.zremrangebyscore(key, min, max)
+
+    def set_params(self,key,value):
+        return self.rdb.set(key.value)

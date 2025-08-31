@@ -1,10 +1,10 @@
+from chromadb.utils.embedding_functions import OllamaEmbeddingFunction
+from app.models import LLMProvider
+from app.config import Settings
 import chromadb
 import numpy as np
-from chromadb.utils.embedding_functions import OllamaEmbeddingFunction
-import os
 import logging
 
-from app.models import LLMProvider
 
 logger = logging.getLogger(__name__)
 
@@ -13,11 +13,12 @@ class VectorService:
     def __init__(self,collection_name,llmProvider:LLMProvider = None):
         # 配置
         if llmProvider is None:
-            self.ollama_endpoint = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-            self.embedding_model = os.getenv("EMBEDDING_MODEL", "bge-m3:latest")
+            self.ollama_endpoint = Settings.OLLAMA_BASE_URL
+            self.embedding_model = Settings.EMBEDDING_MODEL
         else:
             self.ollama_endpoint = llmProvider.base_url
             self.embedding_model = llmProvider.model_name
+            logger.info(f"llmProvider.base_url:{llmProvider.base_url}, llmProvider.model_name:{llmProvider.model_name}")
         self.llmProvider = llmProvider
         self.collection_name = collection_name
 

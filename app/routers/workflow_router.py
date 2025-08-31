@@ -31,8 +31,24 @@ class WorkflowRouter(BaseRouter):
 
     def _register_routes(self):
         """注册所有路由处理方法"""
-        self.router.post("/runWorkflow", response_model=ApiResponse)(self.run_workflow)
-        self.router.post("/testDbConnect", response_model=ApiResponse)(self.test_db_connect)
+        # 执行工作流
+        self.router.post(
+            "/runWorkflow",
+            response_model=ApiResponse,
+            summary="执行工作流",
+            description="根据工作流配置启动工作流实例，支持传入运行时参数，返回执行状态和任务ID",
+            tags=["工作流执行管理"]
+        )(self.run_workflow)
+
+        # 测试数据库连接
+        self.router.post(
+            "/testDbConnect",
+            response_model=ApiResponse,
+            summary="测试数据库连接",
+            description="验证工作流所需的数据库连接配置是否有效，支持多种数据库类型的连接测试",
+            tags=["系统工具"]
+        )(self.test_db_connect)
+
         return self.router
 
     def build_param(self, data: Dict[str, Any]) -> Dict[str, Any]:

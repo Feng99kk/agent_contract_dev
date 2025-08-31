@@ -10,7 +10,6 @@ class MongoDBChunkManager:
         # 从环境变量获取配置
         mongo_uri = os.getenv("MONGO_URI", "mongodb://localhost:27017")
         db_name = os.getenv("MONGO_DB_NAME", "tws")
-
         self.client = MongoClient(mongo_uri)
         self.db = self.client[db_name]
         self.chunks_col = self.db["chunks"]

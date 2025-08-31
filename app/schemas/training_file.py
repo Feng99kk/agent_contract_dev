@@ -30,7 +30,7 @@ class TrainingFileBase(BaseModel):
     minio_path: Optional[str] = Field(None, max_length=1000, description="MinIO存储路径")
     file_size: Optional[int] = Field(None, description="文件大小(字节)")
     file_extension: Optional[str] = Field(None, max_length=100, description="文件扩展名")
-    file_name: str = Field(..., max_length=255, description="文件名")
+    file_name: str = Field(None, max_length=255, description="文件名")
     description: Optional[str] = Field(None, max_length=255, description="描述")
     status: Optional[str] = Field(None, max_length=20, description="状态")
     version_no: Optional[int] = Field(0, description="版本号")
@@ -38,24 +38,14 @@ class TrainingFileBase(BaseModel):
 
 class TrainingFileCreate(TrainingFileBase):
     """创建训练文件时使用的Schema"""
-    created_by: int = Field(..., description="创建者ID")
+    created_by: int = Field(None, description="创建者ID")
 
 
-class TrainingFileUpdate(BaseModel):
+class TrainingFileUpdate(TrainingFileBase):
     """更新训练文件时使用的Schema"""
     id: str = Field(..., description="训练文件ID")
-    parent_id: Optional[str] = Field(None, description="父目录ID")
-    is_directory: Optional[bool] = Field(None, description="是否为目录")
-    file_type: Optional[str] = Field(None, max_length=20, description="文件类型")
-    collection_name: Optional[str] = Field(None, max_length=100, description="所属集合")
-    minio_path: Optional[str] = Field(None, max_length=1000, description="MinIO存储路径")
-    file_size: Optional[int] = Field(None, description="文件大小(字节)")
-    file_extension: Optional[str] = Field(None, max_length=100, description="文件扩展名")
-    file_name: Optional[str] = Field(None, max_length=255, description="文件名")
-    description: Optional[str] = Field(None, max_length=255, description="描述")
-    status: Optional[str] = Field(None, max_length=20, description="状态")
-    updated_by: int = Field(..., description="更新者ID")
-    version_no: Optional[int] = Field(None, description="版本号")
+    updated_by: int = Field(None, description="更新者ID")
+
 
 
 class TrainingFileInDB(TrainingFileBase):
@@ -63,7 +53,7 @@ class TrainingFileInDB(TrainingFileBase):
     id: PyObjectId = Field(..., alias="_id", description="训练文件ID")
     created_time: datetime = Field(..., description="创建时间")
     updated_time: Optional[datetime] = Field(None, description="更新时间")
-    created_by: int = Field(..., description="创建者ID")
+    created_by: int = Field(None, description="创建者ID")
     updated_by: Optional[int] = Field(None, description="更新者ID")
 
     model_config = {

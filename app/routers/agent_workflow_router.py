@@ -2,9 +2,8 @@ import uuid
 import json
 import asyncio
 import redis.asyncio as redis
-from fastapi import Depends, status, BackgroundTasks
-from typing import Dict, Any, List, Optional, AsyncGenerator
-from contextlib import asynccontextmanager
+from fastapi import Depends, BackgroundTasks
+from typing import Dict, Any, List
 import logging
 from datetime import datetime
 from bson import ObjectId
@@ -20,69 +19,50 @@ from ..exceptions import (
     ValidationException,
     TimeoutException
 )
-
+from app.config import Settings
 # 导入工作流引擎相关类
 from ..context.multiple_agent_context import WorkflowEngine
+from ..utils.data_handler import get_redis_client,get_redis_pool
 
 logger = logging.getLogger(__name__)
 workflow_service = WorkflowConfigService()
-
-# Redis 连接池（全局变量）
-redis_pool = None
-
-
-# Lifespan 事件处理器
-@asynccontextmanager
-async def lifespan(app):
-    """处理应用启动和关闭事件"""
-    global redis_pool
-
-    # 启动时初始化
-    logger.info("Initializing Redis connection...")
-
-    # 初始化 Redis 连接池
-    redis_pool = redis.ConnectionPool.from_url(
-        "redis://localhost:6379/0",
-        decode_responses=True,
-        max_connections=10
-    )
-
-    # 测试 Redis 连接
-    try:
-        redis_client = redis.Redis(connection_pool=redis_pool)
-        await redis_client.ping()
-        logger.info("Redis connection established successfully")
-    except Exception as e:
-        logger.error(f"Failed to connect to Redis: {e}")
-        raise
-
-    # yield  # 应用运行期间
-
-    # 关闭时清理
-    logger.info("Closing Redis connection...")
-    if redis_pool:
-        await redis_pool.disconnect()
-        logger.info("Redis connection closed")
-
 
 class AgentWorkflowRouter(BaseRouter):
     def __init__(self):
         logger.info("Initializing AgentWorkflowRouter")
         super().__init__()
         self.router = self._register_routes()
+        self.redis_pool =  get_redis_pool()
 
     def _register_routes(self):
         """注册所有路由处理方法"""
-        self.router.post("/run_workflow", response_model=ApiResponse)(self.run_workflow)
-        self.router.get("/taskStatus/{task_id}", response_model=ApiResponse)(self.get_task_status)
-        self.router.get("/sse/{task_id}")(self.sse_updates)
-        self.router.post("/testDbConnect", response_model=ApiResponse)(self.test_db_connect)
+        self.router.post("/run_workflow", response_model=ApiResponse,
+                         summary="执行工作流",
+                         description="提交工作流执行请求，返回任务ID，后台异步执行",
+                         tags=["工作流管理"]
+                         )(self.run_workflow)
+        self.router.get("/taskStatus/{task_id}", response_model=ApiResponse,
+                        summary="查询任务状态",
+                        description="根据任务ID查询工作流执行状态和进度",
+                        tags=["任务管理"]
+                        )(self.get_task_status)
+        self.router.get("/sse/{task_id}",
+                        summary="实时任务更新",
+                        description="通过SSE（Server-Sent Events）接收任务实时更新",
+                        tags=["实时通知"]
+                        )(self.sse_updates)
+        self.router.post("/testDbConnect", response_model=ApiResponse,
+                         summary="测试数据库连接",
+                         description="验证与数据库的连接是否正常",
+                         tags=["系统工具"]
+                         )(self.test_db_connect)
         return self.router
 
     async def run_workflow(
             self,
             data: Dict[str, Any],
-            background_tasks: BackgroundTasks
+            background_tasks: BackgroundTasks,
+            redis_client: redis.Redis = Depends(get_redis_client)  # 注入客户端
     ):
         """执行工作流 - 立即返回任务ID，后台异步执行"""
         try:
@@ -97,8 +77,8 @@ class AgentWorkflowRouter(BaseRouter):
             # 生成任务ID
             task_id = str(uuid.uuid4())
 
-            # 初始化Redis连接
-            redis_client = redis.Redis(connection_pool=redis_pool)
+
+            # redis_client = redis.Redis(connection_pool=redis_pool)
 
             # 创建初始任务状态
             initial_status = {
@@ -113,7 +93,6 @@ class AgentWorkflowRouter(BaseRouter):
                 "execution_results": [],
                 "current_step": "初始化工作流"
             }
-
             # 保存到Redis
             await redis_client.set(f"task:{task_id}", self._serialize_for_redis(initial_status))
 
@@ -139,8 +118,10 @@ class AgentWorkflowRouter(BaseRouter):
 
     async def _execute_workflow_background(self, task_id: str, data: Dict[str, Any], workflow_name: str):
         """后台执行工作流"""
-        redis_client = redis.Redis(connection_pool=redis_pool)
-
+        logger.info(f"_execute_workflow_background...redis_pool:{self.redis_pool}")
+        redis_client = redis.Redis(connection_pool=self.redis_pool)
+        # 手动调用依赖函数，获取客户端（自带 redis_pool 非空校验）
+        # redis_client = await get_redis_client()  # 关键修改：替换原 redis.Redis(...)
         try:
             # 更新任务状态为运行中
             await self._update_task_status(
@@ -243,7 +224,7 @@ class AgentWorkflowRouter(BaseRouter):
 
     async def get_task_status(self, task_id: str):
         """获取任务状态"""
-        redis_client = redis.Redis(connection_pool=redis_pool)
+        redis_client = redis.Redis(connection_pool=self.redis_pool)
 
         # 从Redis获取任务状态
         status_data = await redis_client.get(f"task:{task_id}")
@@ -262,12 +243,12 @@ class AgentWorkflowRouter(BaseRouter):
     async def sse_updates(self, task_id: str):
         """SSE端点，用于实时推送任务更新，修复JSON格式问题"""
         redis_client = redis.Redis(
-            connection_pool=redis_pool,
+            connection_pool=self.redis_pool,
             decode_responses=True,  # 自动将bytes解码为字符串
-            socket_timeout=30,  # 单次操作超时时间（秒）
-            socket_connect_timeout=5,  # 连接建立超时时间（秒）
+            socket_timeout=Settings.REDIS_SOCKET_TIMEOUT,  # 单次操作超时时间（秒）
+            socket_connect_timeout=Settings.REDIS_SOCKET_CONNECT_TIMEOUT,  # 连接建立超时时间（秒）
             retry_on_timeout=True,  # 超时后自动重试（关键优化）
-            max_connections=10  # 限制连接数（避免资源耗尽）
+            max_connections=Settings.REDIS_MAX_CONNECTIONS  # 限制连接数（避免资源耗尽）
         )
 
         # 验证任务是否存在

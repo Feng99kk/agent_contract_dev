@@ -27,13 +27,61 @@ class LLMProviderRouter(BaseRouter):
 
     def _register_routes(self):
         """注册所有路由处理方法"""
-        self.router.post("/queryLLMProviderList", response_model=Dict[str, Any])(self.query_llm_provider_list)
-        self.router.post("/findLLMProviderByParam", response_model=Dict[str, Any])(self.find_llm_provider_by_param)
-        self.router.post("/saveLLMProvider", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)(
-            self.save_llm_provider)
-        self.router.post("/updateLLMProvider", response_model=ApiResponse)(self.update_llm_provider)
-        self.router.post("/deleteLLMProvider", response_model=ApiResponse)(self.delete_llm_provider)
-        self.router.post("/getLLMProvider", response_model=ApiResponse)(self.get_llm_provider)
+        # 分页查询LLM提供商列表
+        self.router.post(
+            "/queryLLMProviderList",
+            response_model=ApiResponse,
+            summary="分页查询LLM提供商列表",
+            description="分页查询系统中已配置的LLM提供商列表，支持按名称、类型、状态等条件筛选",
+            tags=["LLM提供商管理"]
+        )(self.query_llm_provider_list)
+
+        # 按参数查询LLM提供商
+        self.router.post(
+            "/findLLMProviderByParam",
+            response_model=ApiResponse,
+            summary="按参数查询LLM提供商",
+            description="根据指定参数（如提供商ID、名称、类型）查询匹配的LLM提供商信息",
+            tags=["LLM提供商管理"]
+        )(self.find_llm_provider_by_param)
+
+        # 保存LLM提供商配置
+        self.router.post(
+            "/saveLLMProvider",
+            response_model=ApiResponse,
+            status_code=status.HTTP_201_CREATED,
+            summary="保存LLM提供商配置",
+            description="创建新的LLM提供商配置（如OpenAI、Anthropic等），包含API密钥、访问地址等信息",
+            tags=["LLM提供商管理"]
+        )(self.save_llm_provider)
+
+        # 更新LLM提供商配置
+        self.router.post(
+            "/updateLLMProvider",
+            response_model=ApiResponse,
+            summary="更新LLM提供商配置",
+            description="修改已有LLM提供商的配置信息（如API密钥、超时设置、启用状态等）",
+            tags=["LLM提供商管理"]
+        )(self.update_llm_provider)
+
+        # 删除LLM提供商配置
+        self.router.post(
+            "/deleteLLMProvider",
+            response_model=ApiResponse,
+            summary="删除LLM提供商配置",
+            description="根据提供商ID删除对应的LLM提供商配置，删除后将无法使用该提供商的服务",
+            tags=["LLM提供商管理"]
+        )(self.delete_llm_provider)
+
+        # 获取LLM提供商详情
+        self.router.post(
+            "/getLLMProvider",
+            response_model=ApiResponse,
+            summary="获取LLM提供商详情",
+            description="根据提供商ID查询LLM提供商的详细配置信息，包括连接参数和使用状态",
+            tags=["LLM提供商管理"]
+        )(self.get_llm_provider)
+
         return self.router
 
     def build_param(self, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -69,11 +117,12 @@ class LLMProviderRouter(BaseRouter):
 
             # 转换为字典列表并返回结果
             dict_list = [self._to_dict(item) for item in queryset]
-            return {
-                "data": dict_list,
-                "page": ui_page,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list,
+                page=ui_page
+            )
         except Exception as e:
             logger.error(f"Error querying LLM provider list: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to query LLM provider list") from e
@@ -86,10 +135,11 @@ class LLMProviderRouter(BaseRouter):
         try:
             queryset = provider_service.find_llm_provider_by_param(data)
             dict_list = [obj.to_dict() for obj in queryset]
-            return {
-                "data": dict_list,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list  # data字段填充工作流详情
+            )
         except Exception as e:
             logger.error(f"Error finding LLM provider by param: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to find LLM provider by parameters") from e

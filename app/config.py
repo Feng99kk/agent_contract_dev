@@ -33,6 +33,9 @@ class Settings:
     MONGO_DB_HOST: str = os.getenv("MONGO_DB_HOST","")
     MONGO_DB_PORT: int = os.getenv("MONGO_DB_PORT")
     MONGO_DB_NAME: str = os.getenv("MONGO_DB_NAME","")
+    MONGO_DB_USER: str = os.getenv("MONGO_DB_USER","")
+    MONGO_DB_PASSWORD: str = os.getenv("MONGO_DB_PASSWORD","")
+    MONGO_URI: str = os.getenv("MONGO_URI", "")
 
     # MinIO配置
     MINIO_ENDPOINT: str = os.getenv("MINIO_ENDPOINT", "localhost:9000")
@@ -43,18 +46,13 @@ class Settings:
 
     KB_BUCKET_NAME: str = os.getenv("KB_BUCKET_NAME", "")
 
-    # Celery 配置
-    # CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://127.0.0.1:6379/0')
-    # CELERY_RESULT_BACKEND = os.environ.get('CELERY_RESULT_BACKEND', 'redis://127.0.0.1:6379/0')
-    # CELERY_ACCEPT_CONTENT = ['json']
-    # CELERY_TASK_SERIALIZER = 'json'
-    # CELERY_RESULT_SERIALIZER = 'json'
-    # CELERY_TIMEZONE = 'Asia/Shanghai'
-    # CELERY_ENABLE_UTC = True
+    REDIS_URL = os.getenv("REDIS_URL", "redis://10.10.10.18:16379/0")
+    REDIS_HOST = os.getenv("REDIS_HOST", "10.10.10.18")
+    REDIS_PORT = os.getenv("REDIS_URL", 16379)
+    REDIS_MAX_CONNECTIONS: int = int(os.getenv("REDIS_MAX_CONNECTIONS",10000))
+    REDIS_SOCKET_TIMEOUT: int = int(os.getenv("REDIS_SOCKET_TIMEOUT",30))
+    REDIS_SOCKET_CONNECT_TIMEOUT: int = int(os.getenv("REDIS_SOCKET_CONNECT_TIMEOUT",5))
 
-    REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
-    CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
-    CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", "redis://localhost:6379/0")
     TASK_TIMEOUT = int(os.getenv("TASK_TIMEOUT", 300))  # 5分钟默认超时
 
     # 文件上传

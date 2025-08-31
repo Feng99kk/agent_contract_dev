@@ -34,26 +34,16 @@ class WorkflowConfigBase(BaseModel):
     edges: Optional[List[Any]] = Field(None, description="边列表")
     position: Optional[List[Any]] = Field(None, description="位置信息")
     zoom: Optional[float] = Field(None, description="缩放比例")
-    version: Optional[str] = Field(None, description="版本字符串")
-    versionNo: Optional[int] = Field(None, description="版本号")
+    version_no: Optional[int] = Field(None, description="版本号")
 
 
 class WorkflowConfigCreate(WorkflowConfigBase):
-    created_by: str = Field(..., max_length=255, description="创建者")
+    created_by: str = Field(None, max_length=255, description="创建者")
 
 
-class WorkflowConfigUpdate(BaseModel):
+class WorkflowConfigUpdate(WorkflowConfigBase):
     id: str = Field(..., max_length=255, description="")
-    name: Optional[str] = Field(None, max_length=255, description="工作流名称")
-    description: Optional[str] = Field(None, max_length=500, description="工作流描述")
-    viewport: Optional[Dict[str, Any]] = Field(None, description="视图配置")
-    nodes: Optional[List[Any]] = Field(None, description="节点列表")
-    edges: Optional[List[Any]] = Field(None, description="边列表")
-    position: Optional[List[Any]] = Field(None, description="位置信息")
-    zoom: Optional[float] = Field(None, description="缩放比例")
-    updated_by: str = Field(..., max_length=255, description="更新者")
-    version: Optional[str] = Field(None, description="版本字符串")
-    versionNo: Optional[int] = Field(None, description="版本号")
+    updated_by: str = Field(None, max_length=255, description="更新者")
 
 
 class WorkflowConfigInDB(WorkflowConfigBase):

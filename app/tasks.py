@@ -8,8 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Dict, List, Optional, AsyncGenerator
 from contextlib import asynccontextmanager
-import time
 from datetime import datetime
+from app.config import settings
 import logging
 
 # 配置日志
@@ -55,7 +55,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     # 初始化 Redis 连接池
     redis_pool = redis.ConnectionPool.from_url(
-        "redis://localhost:6379/0",
+        settings.REDIS_URL,
         decode_responses=True,
         max_connections=10
     )

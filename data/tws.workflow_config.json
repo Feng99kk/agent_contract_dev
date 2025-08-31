@@ -1,0 +1,3206 @@
+[{
+  "_id": {
+    "$oid": "688cbb99df285d2545aea890"
+  },
+  "viewport": {
+    "x": -43.158279447566315,
+    "y": -77.97783420995154,
+    "zoom": 0.7578582832551993
+  },
+  "name": "生成报告助手1",
+  "description": "生成报告助手",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1219.0383131883004,
+        "y": 282.84639715995235
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "node-1754053652389-9609",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 417.0975395538645,
+        "y": 278.9639715995238
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "node-1754053669814-3697",
+      "type": "图表",
+      "initialized": false,
+      "position": {
+        "x": 815.8291752667803,
+        "y": 296.04235455923805
+      },
+      "data": {
+        "title": "report_generator",
+        "strategy": "report_generator",
+        "echarts_type": "饼图"
+      },
+      "node_type": "agent",
+      "label": "图表 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-node-1754053652389-9609",
+      "type": "button",
+      "source": "1",
+      "target": "node-1754053652389-9609",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 395.66668701171875,
+      "targetX": 408.09751613774466,
+      "targetY": 494.6306867856141
+    },
+    {
+      "id": "vueflow__edge-node-1754053652389-9609-node-1754053669814-3697",
+      "type": "button",
+      "source": "node-1754053652389-9609",
+      "target": "node-1754053669814-3697",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 757.4309568752822,
+      "sourceY": 494.6306867856141,
+      "targetX": 806.8290713142588,
+      "targetY": 401.7090296317574
+    },
+    {
+      "id": "vueflow__edge-node-1754053669814-3697-2",
+      "type": "button",
+      "source": "node-1754053669814-3697",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1144.829268544685,
+      "sourceY": 401.7090296317574,
+      "targetX": 1210.0383131883004,
+      "targetY": 399.5130841716711
+    }
+  ],
+  "position": [
+    -43.158279447566315,
+    -77.97783420995154
+  ],
+  "zoom": 0.7578582832551993,
+  "created_time": {
+    "$date": "2025-08-01T21:05:29.145Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "688cbece0adb5732dddea5e7"
+  },
+  "viewport": {
+    "x": -4.616208099750793,
+    "y": -26.900260920359642,
+    "zoom": 0.5901028694445748
+  },
+  "name": "报告编排助手",
+  "description": "报告编排助手",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": -391.0291581552096,
+        "y": 322.0300572546546
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1787.2255514259627,
+        "y": 340.7724184817706
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "node-1754054244546-1404",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 64.38423256120001,
+        "y": 259.74769418318624
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "node-1754054252449-132",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 659.1418181025472,
+        "y": 71.49317114947523
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据专家，能给出建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "node-1754054263373-4903",
+      "type": "图表",
+      "initialized": false,
+      "position": {
+        "x": 725.6211426054211,
+        "y": 591.109326148759
+      },
+      "data": {
+        "title": "report_generator",
+        "strategy": "report_generator",
+        "echarts_type": "折线图"
+      },
+      "node_type": "agent",
+      "label": "图表 node"
+    },
+    {
+      "id": "node-1754054274975-1670",
+      "type": "图文编排",
+      "initialized": false,
+      "position": {
+        "x": 1236.5675076160228,
+        "y": 301.84405112916016
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-node-1754054244546-1404",
+      "type": "button",
+      "source": "1",
+      "target": "node-1754054244546-1404",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": -62.029158155209586,
+      "sourceY": 417.69674426637334,
+      "targetX": 55.38423033559806,
+      "targetY": 475.41429770138905
+    },
+    {
+      "id": "vueflow__edge-node-1754054244546-1404-node-1754054252449-132",
+      "type": "button",
+      "source": "node-1754054244546-1404",
+      "target": "node-1754054252449-132",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 404.7173547734541,
+      "sourceY": 475.41429770138905,
+      "targetX": 650.1418158769452,
+      "targetY": 261.1597955035302
+    },
+    {
+      "id": "vueflow__edge-node-1754054244546-1404-node-1754054263373-4903",
+      "type": "button",
+      "source": "node-1754054244546-1404",
+      "target": "node-1754054263373-4903",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 404.7173547734541,
+      "sourceY": 475.41429770138905,
+      "targetX": 716.6211997257029,
+      "targetY": 696.7760414894792
+    },
+    {
+      "id": "vueflow__edge-node-1754054252449-132-node-1754054274975-1670",
+      "type": "button",
+      "source": "node-1754054252449-132",
+      "target": "node-1754054274975-1670",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 988.1416457260868,
+      "sourceY": 261.1597955035302,
+      "targetX": 1227.5675647363046,
+      "targetY": 406.1774460730555
+    },
+    {
+      "id": "vueflow__edge-node-1754054263373-4903-node-1754054274975-1670",
+      "type": "button",
+      "source": "node-1754054263373-4903",
+      "target": "node-1754054274975-1670",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1054.6214774925306,
+      "sourceY": 696.7760414894792,
+      "targetX": 1227.5675647363046,
+      "targetY": 406.1774460730555
+    },
+    {
+      "id": "vueflow__edge-node-1754054274975-1670-2",
+      "type": "button",
+      "source": "node-1754054274975-1670",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1661.5678775113397,
+      "sourceY": 406.1774460730555,
+      "targetX": 1778.2255514259627,
+      "targetY": 457.43910549348936
+    }
+  ],
+  "position": [
+    -4.616208099750793,
+    -26.900260920359642
+  ],
+  "zoom": 0.5901028694445748,
+  "created_time": {
+    "$date": "2025-08-01T21:19:10.393Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "688cc1200adb5732dddea5e8"
+  },
+  "viewport": {
+    "x": 332.046476024434,
+    "y": 163.01164825391731,
+    "zoom": 0.7578582832551992
+  },
+  "name": "智能编排2",
+  "description": "智能编排2",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": -158.84926341541137,
+        "y": 115.06752093878691
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1780.1241532352483,
+        "y": 76.2259877854095
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "node-1754054859240-5163",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 357.29173679952544,
+        "y": 200.74915168545382
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "node-1754054993648-7451",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 807.8073936298919,
+        "y": 70.63449697043725
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "node-1754055000677-2260",
+      "type": "图表",
+      "initialized": false,
+      "position": {
+        "x": 894.7541283949241,
+        "y": 535.6773861357123
+      },
+      "data": {
+        "title": "report_generator",
+        "strategy": "report_generator",
+        "echarts_type": "bar"
+      },
+      "node_type": "agent",
+      "label": "图表 node"
+    },
+    {
+      "id": "node-1754055016232-5898",
+      "type": "图文编排",
+      "initialized": false,
+      "position": {
+        "x": 1252.2576607198937,
+        "y": 65.49653645229013
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    },
+    {
+      "id": "node-1754461559907-7330",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 836.2236260827126,
+        "y": -372.6005690653753
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "node-1754463281742-5224",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 312.10605307472673,
+        "y": -287.2579443118109
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-node-1754054859240-5163",
+      "type": "button",
+      "source": "1",
+      "target": "node-1754054859240-5163",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 170.15073658458863,
+      "sourceY": 204.73420795050566,
+      "targetX": 348.2917939198072,
+      "targetY": 440.41595615999756
+    },
+    {
+      "id": "vueflow__edge-node-1754054859240-5163-node-1754054993648-7451",
+      "type": "button",
+      "source": "node-1754054859240-5163",
+      "target": "node-1754054993648-7451",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 716.2918812856956,
+      "sourceY": 440.41595615999756,
+      "targetX": 798.8074507501736,
+      "targetY": 260.3012429433388
+    },
+    {
+      "id": "vueflow__edge-node-1754054859240-5163-node-1754055000677-2260",
+      "type": "button",
+      "source": "node-1754054859240-5163",
+      "target": "node-1754055000677-2260",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 716.2918812856956,
+      "sourceY": 440.41595615999756,
+      "targetX": 885.7541855152059,
+      "targetY": 641.3440209400308
+    },
+    {
+      "id": "vueflow__edge-node-1754054993648-7451-node-1754055016232-5898",
+      "type": "button",
+      "source": "node-1754054993648-7451",
+      "target": "node-1754055016232-5898",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1136.8077285170014,
+      "sourceY": 260.3012429433388,
+      "targetX": 1243.2575567673723,
+      "targetY": 169.82989112798464
+    },
+    {
+      "id": "vueflow__edge-node-1754055000677-2260-node-1754055016232-5898",
+      "type": "button",
+      "source": "node-1754055000677-2260",
+      "target": "node-1754055016232-5898",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1223.7543022092304,
+      "sourceY": 641.3440209400308,
+      "targetX": 1243.2575567673723,
+      "targetY": 169.82989112798464
+    },
+    {
+      "id": "vueflow__edge-node-1754055016232-5898-2",
+      "type": "button",
+      "source": "node-1754055016232-5898",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1677.257708469604,
+      "sourceY": 169.82989112798464,
+      "targetX": 1771.1241532352483,
+      "targetY": 192.89267479712825
+    },
+    {
+      "id": "vueflow__edge-node-1754463281742-5224-node-1754461559907-7330",
+      "type": "button",
+      "source": "node-1754463281742-5224",
+      "target": "node-1754461559907-7330",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 671.1061975608969,
+      "sourceY": -47.591200239568394,
+      "targetX": 827.2236832029944,
+      "targetY": -182.93382309247372
+    },
+    {
+      "id": "vueflow__edge-node-1754461559907-7330-node-1754055016232-5898",
+      "type": "button",
+      "source": "node-1754461559907-7330",
+      "target": "node-1754055016232-5898",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1165.2237998970188,
+      "sourceY": -182.93382309247372,
+      "targetX": 1243.2575567673723,
+      "targetY": 169.82989112798464
+    },
+    {
+      "id": "vueflow__edge-1-node-1754463281742-5224",
+      "type": "button",
+      "source": "1",
+      "target": "node-1754463281742-5224",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 170.15073658458863,
+      "sourceY": 204.73420795050566,
+      "targetX": 303.1061101950085,
+      "targetY": -47.591200239568394
+    }
+  ],
+  "position": [
+    332.046476024434,
+    163.01164825391731
+  ],
+  "zoom": 0.7578582832551992,
+  "created_time": {
+    "$date": "2025-08-01T21:29:04.261Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6891b191787c64afc5e04d38"
+  },
+  "viewport": {
+    "x": -316.75107966158794,
+    "y": 6.095930816340399,
+    "zoom": 0.8705505632961245
+  },
+  "name": "智能分检",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1849.9961792244217,
+        "y": 319.8252687449436
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "1UTC17EF8ZV8",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 457,
+        "y": -77.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC18VCF35B",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 451,
+        "y": 434.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC2TP4V8S1",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1024.0220696186834,
+        "y": 78.18024865972711
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC33104TYQ",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1013.68378442371,
+        "y": 503.19864000862987
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC3ERZM0OP",
+      "type": "图文编排",
+      "initialized": false,
+      "position": {
+        "x": 1406.7839527425715,
+        "y": 325.00298919796717
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-1UTC17EF8ZV8",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC17EF8ZV8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 448,
+      "targetY": 162.16668701171875
+    },
+    {
+      "id": "vueflow__edge-1-1UTC18VCF35B",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC18VCF35B",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 442,
+      "targetY": 674.166748046875
+    },
+    {
+      "id": "vueflow__edge-1UTC17EF8ZV8-1UTC2TP4V8S1",
+      "type": "button",
+      "source": "1UTC17EF8ZV8",
+      "target": "1UTC2TP4V8S1",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 816,
+      "sourceY": 162.16668701171875,
+      "targetX": 1015.0220673930814,
+      "targetY": 267.84683795830784
+    },
+    {
+      "id": "vueflow__edge-1UTC18VCF35B-1UTC33104TYQ",
+      "type": "button",
+      "source": "1UTC18VCF35B",
+      "target": "1UTC33104TYQ",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 810,
+      "sourceY": 674.166748046875,
+      "targetX": 1004.683782198108,
+      "targetY": 692.8652293072106
+    },
+    {
+      "id": "vueflow__edge-1UTC3ERZM0OP-2",
+      "type": "button",
+      "source": "1UTC3ERZM0OP",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1831.783617143336,
+      "sourceY": 429.3362811886504,
+      "targetX": 1840.9961792244217,
+      "targetY": 436.4919557566624
+    },
+    {
+      "id": "vueflow__edge-1UTC2TP4V8S1-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC2TP4V8S1",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1353.021897242223,
+      "sourceY": 267.84683795830784,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    },
+    {
+      "id": "vueflow__edge-1UTC33104TYQ-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC33104TYQ",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1342.6834718253526,
+      "sourceY": 692.8652293072106,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    }
+  ],
+  "position": [
+    -316.75107966158794,
+    6.095930816340399
+  ],
+  "zoom": 0.8705505632961245,
+  "created_time": {
+    "$date": "2025-08-05T15:24:01.683Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6891ef05b8970c9f0defd250"
+  },
+  "viewport": {
+    "x": 35.87036528426256,
+    "y": -51.47473221642406,
+    "zoom": 0.8706399340840428
+  },
+  "name": "智能分析1",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "title": "start",
+        "strategy": "default"
+      },
+      "label": "start",
+      "node_type": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "position": {
+        "x": 1000,
+        "y": 300
+      },
+      "data": {
+        "title": "end",
+        "strategy": "default"
+      },
+      "label": "end",
+      "node_type": "end"
+    },
+    {
+      "id": "3",
+      "type": "agent",
+      "position": {
+        "x": 300,
+        "y": 200
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_host": "10.10.10.18",
+          "db_name": "nit_erp",
+          "db_password": "tfzyRootDB2025",
+          "db_port": 43306,
+          "db_ref_docs": "sale_orders_stat",
+          "db_type": "mysql",
+          "db_user": "root"
+        }
+      },
+      "label": "数据收集",
+      "node_type": "agent"
+    },
+    {
+      "id": "5",
+      "type": "agent",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis"
+      },
+      "label": "数据分析",
+      "node_type": "agent"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1-3",
+      "source": "1",
+      "target": "3",
+      "data": {}
+    },
+    {
+      "id": "edge-3-5",
+      "source": "3",
+      "target": "5",
+      "data": {}
+    },
+    {
+      "id": "edge-5-2",
+      "source": "5",
+      "target": "2",
+      "data": {}
+    }
+  ],
+  "position": [
+    35.87036528426256,
+    -51.47473221642406
+  ],
+  "zoom": 0.8706399340840428,
+  "created_time": {
+    "$date": "2025-08-05T19:46:13.359Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6891ef7ab8970c9f0defd251"
+  },
+  "viewport": {
+    "x": 35.87036528426256,
+    "y": -51.47473221642406,
+    "zoom": 0.8706399340840428
+  },
+  "name": "智能分析2",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "title": "start",
+        "strategy": "default"
+      },
+      "label": "start",
+      "node_type": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "position": {
+        "x": 1000,
+        "y": 300
+      },
+      "data": {
+        "title": "end",
+        "strategy": "default"
+      },
+      "label": "end",
+      "node_type": "end"
+    },
+    {
+      "id": "3",
+      "type": "agent",
+      "position": {
+        "x": 300,
+        "y": 200
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": {
+            "$numberLong": "43306"
+          },
+          "db_ref_docs": "sale_orders_stat"
+        },
+        "ref_collection_name": "text2sql-"
+      },
+      "label": "数据收集",
+      "node_type": "agent"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1-3",
+      "source": "1",
+      "target": "3",
+      "data": {}
+    },
+    {
+      "id": "edge-3-2",
+      "source": "3",
+      "target": "2",
+      "data": {}
+    }
+  ],
+  "position": [
+    35.87036528426256,
+    -51.47473221642406
+  ],
+  "zoom": 0.8706399340840428,
+  "created_time": {
+    "$date": "2025-08-05T19:48:10.710Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6899e7ce8bfb6a04db324b54"
+  },
+  "viewport": {
+    "x": -316.75107966158794,
+    "y": 6.095930816340399,
+    "zoom": 0.8705505632961245
+  },
+  "name": "智能分检2",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1849.9961792244217,
+        "y": 319.8252687449436
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "1UTC17EF8ZV8",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 457,
+        "y": -77.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC18VCF35B",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 451,
+        "y": 434.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC2TP4V8S1",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1024.0220696186834,
+        "y": 78.18024865972711
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC33104TYQ",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1013.68378442371,
+        "y": 503.19864000862987
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC3ERZM0OP",
+      "type": "图文编排",
+      "initialized": false,
+      "position": {
+        "x": 1406.7839527425715,
+        "y": 325.00298919796717
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-1UTC17EF8ZV8",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC17EF8ZV8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 448,
+      "targetY": 162.16668701171875
+    },
+    {
+      "id": "vueflow__edge-1-1UTC18VCF35B",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC18VCF35B",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 442,
+      "targetY": 674.166748046875
+    },
+    {
+      "id": "vueflow__edge-1UTC17EF8ZV8-1UTC2TP4V8S1",
+      "type": "button",
+      "source": "1UTC17EF8ZV8",
+      "target": "1UTC2TP4V8S1",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 816,
+      "sourceY": 162.16668701171875,
+      "targetX": 1015.0220673930814,
+      "targetY": 267.84683795830784
+    },
+    {
+      "id": "vueflow__edge-1UTC18VCF35B-1UTC33104TYQ",
+      "type": "button",
+      "source": "1UTC18VCF35B",
+      "target": "1UTC33104TYQ",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 810,
+      "sourceY": 674.166748046875,
+      "targetX": 1004.683782198108,
+      "targetY": 692.8652293072106
+    },
+    {
+      "id": "vueflow__edge-1UTC3ERZM0OP-2",
+      "type": "button",
+      "source": "1UTC3ERZM0OP",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1831.783617143336,
+      "sourceY": 429.3362811886504,
+      "targetX": 1840.9961792244217,
+      "targetY": 436.4919557566624
+    },
+    {
+      "id": "vueflow__edge-1UTC2TP4V8S1-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC2TP4V8S1",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1353.021897242223,
+      "sourceY": 267.84683795830784,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    },
+    {
+      "id": "vueflow__edge-1UTC33104TYQ-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC33104TYQ",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1342.6834718253526,
+      "sourceY": 692.8652293072106,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    }
+  ],
+  "position": [
+    -316.75107966158794,
+    6.095930816340399
+  ],
+  "zoom": 0.8705505632961245,
+  "created_time": {
+    "$date": "2025-08-05T15:24:01.683Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "689c305c564bd3eba1eaee1e"
+  },
+  "viewport": {
+    "x": -43.158279447566315,
+    "y": -77.97783420995154,
+    "zoom": 0.7578582832551993
+  },
+  "name": "生成报告助手1_智能分拣",
+  "description": "生成报告助手",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1365.5036912840915,
+        "y": 272.29033387376916
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "node-1754053652389-9609",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 417.0975395538645,
+        "y": 278.9639715995238
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "node-1754053669814-3697",
+      "type": "图表",
+      "initialized": false,
+      "position": {
+        "x": 829.0242543745093,
+        "y": 135.06238944494498
+      },
+      "data": {
+        "title": "report_generator",
+        "strategy": "report_generator",
+        "echarts_type": "饼图"
+      },
+      "node_type": "agent",
+      "label": "图表 node"
+    },
+    {
+      "id": "1UW53HQY9EP6",
+      "type": "智能问题分拣",
+      "initialized": false,
+      "position": {
+        "x": 877.1201004937626,
+        "y": 438.39289730967886
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "chat_config": {
+          "file_id": "68985b552994a684da4f3298",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf",
+          "provider_embedding_id": "689709f5d9b69da3de537d38",
+          "top_k": 5,
+          "max_distance": 1.5,
+          "chat_prompt": "测试"
+        }
+      },
+      "node_type": "agent",
+      "label": "智能问题分拣 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-node-1754053652389-9609",
+      "type": "button",
+      "source": "1",
+      "target": "node-1754053652389-9609",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354.0001335461054,
+      "sourceY": 389.66670950601895,
+      "targetX": 408.09751613774466,
+      "targetY": 518.6306955376659
+    },
+    {
+      "id": "vueflow__edge-node-1754053652389-9609-node-1754053669814-3697",
+      "type": "button",
+      "source": "node-1754053652389-9609",
+      "target": "node-1754053669814-3697",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 776.0976840400347,
+      "sourceY": 518.6306955376659,
+      "targetX": 820.0241504219878,
+      "targetY": 240.72906451746434
+    },
+    {
+      "id": "vueflow__edge-node-1754053669814-3697-2",
+      "type": "button",
+      "source": "node-1754053669814-3697",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1158.0243476524138,
+      "sourceY": 240.72906451746434,
+      "targetX": 1356.5037484043733,
+      "targetY": 388.957033091746
+    },
+    {
+      "id": "vueflow__edge-node-1754053652389-9609-1UW53HQY9EP6",
+      "type": "button",
+      "source": "node-1754053652389-9609",
+      "target": "1UW53HQY9EP6",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 776.0976840400347,
+      "sourceY": 518.6306955376659,
+      "targetX": 868.1201576140444,
+      "targetY": 691.5596966402015
+    },
+    {
+      "id": "vueflow__edge-1UW53HQY9EP6-2",
+      "type": "button",
+      "source": "1UW53HQY9EP6",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1221.8182686367393,
+      "sourceY": 691.5596966402015,
+      "targetX": 1356.5037484043733,
+      "targetY": 388.957033091746
+    }
+  ],
+  "position": [
+    -43.158279447566315,
+    -77.97783420995154
+  ],
+  "zoom": 0.7578582832551993,
+  "created_time": {
+    "$date": "2025-08-13T14:27:40.088Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "689c82ea564bd3eba1eaee20"
+  },
+  "viewport": {
+    "x": 229.75095519389458,
+    "y": -9.5,
+    "zoom": 0.5
+  },
+  "name": "智能分检2_test",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "position": {
+        "x": -583,
+        "y": 320
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "position": {
+        "x": 1849.9961792244217,
+        "y": 319.8252687449436
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "1UTC17EF8ZV8",
+      "type": "数据库连接",
+      "position": {
+        "x": 457,
+        "y": -77.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC18VCF35B",
+      "type": "数据库连接",
+      "position": {
+        "x": 451,
+        "y": 434.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC2TP4V8S1",
+      "type": "数据分析",
+      "position": {
+        "x": 1024.0220696186834,
+        "y": 78.18024865972711
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC33104TYQ",
+      "type": "数据分析",
+      "position": {
+        "x": 1013.68378442371,
+        "y": 503.19864000862987
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC3ERZM0OP",
+      "type": "图文编排",
+      "position": {
+        "x": 1406.7839527425715,
+        "y": 325.00298919796717
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    },
+    {
+      "id": "1UWGOSHBAJZU",
+      "type": "智能问题分拣",
+      "position": {
+        "x": -93.00191038778917,
+        "y": 165.66665649414062
+      },
+      "data": {
+        "title": "question split",
+        "strategy": "question split",
+        "chat_config": {
+          "file_id": "689861668ff682c22c41a1a5",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf",
+          "provider_embedding_id": "689709f5d9b69da3de537d38",
+          "top_k": 5,
+          "max_distance": 1.5,
+          "chat_prompt": ",根据知识库关系向量文档找出具体的问题如[{\"postgres\":\"故障统计分析\"},{\"mysql\":\"找出客户简称为'XX科技'的所有订单，按订单创建时间倒序排列\"}]"
+        }
+      },
+      "node_type": "agent",
+      "label": "智能问题分拣 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1UTC17EF8ZV8-1UTC2TP4V8S1",
+      "type": "button",
+      "source": "1UTC17EF8ZV8",
+      "target": "1UTC2TP4V8S1",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC18VCF35B-1UTC33104TYQ",
+      "type": "button",
+      "source": "1UTC18VCF35B",
+      "target": "1UTC33104TYQ",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC3ERZM0OP-2",
+      "type": "button",
+      "source": "1UTC3ERZM0OP",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC2TP4V8S1-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC2TP4V8S1",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC33104TYQ-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC33104TYQ",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1-1UWGOSHBAJZU",
+      "type": "button",
+      "source": "1",
+      "target": "1UWGOSHBAJZU",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWGOSHBAJZU-1UTC17EF8ZV8",
+      "type": "button",
+      "source": "1UWGOSHBAJZU",
+      "target": "1UTC17EF8ZV8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWGOSHBAJZU-1UTC18VCF35B",
+      "type": "button",
+      "source": "1UWGOSHBAJZU",
+      "target": "1UTC18VCF35B",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    }
+  ],
+  "position": [
+    229.75095519389458,
+    -9.5
+  ],
+  "zoom": 0.5,
+  "created_time": {
+    "$date": "2025-08-13T20:19:54.377Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "689c908b564bd3eba1eaee21"
+  },
+  "viewport": {
+    "x": -307.2874664707215,
+    "y": -11.319583569115025,
+    "zoom": 0.5319637748386218
+  },
+  "name": "智能分检2",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "position": {
+        "x": -23.875508502223553,
+        "y": 232.32621899692123
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start",
+      "initialized": false
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "position": {
+        "x": 2477.5442185672205,
+        "y": 328.1974087512828
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end",
+      "initialized": false
+    },
+    {
+      "id": "1UWHDHXTI8IE",
+      "type": "智能问题分拣",
+      "position": {
+        "x": 379.8770949720671,
+        "y": 108.72345737904806
+      },
+      "data": {
+        "title": "question_split",
+        "strategy": "question_split",
+        "chat_config": {
+          "file_id": "",
+          "provider_text_id": "",
+          "provider_embedding_id": "",
+          "top_k": 5,
+          "max_distance": 1.5,
+          "chat_prompt": ""
+        }
+      },
+      "node_type": "agent",
+      "label": "智能问题分拣 node",
+      "initialized": false
+    },
+    {
+      "id": "1UWHDUQDCI9S",
+      "type": "数据库连接",
+      "position": {
+        "x": 878.2436473530402,
+        "y": -84.59652423946889
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node",
+      "initialized": false
+    },
+    {
+      "id": "1UWHDWFZX4HT",
+      "type": "数据库连接",
+      "position": {
+        "x": 868.8445111026124,
+        "y": 413.5576970331945
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node",
+      "initialized": false
+    },
+    {
+      "id": "1UWHFPFUH082",
+      "type": "数据分析",
+      "position": {
+        "x": 1372.599596124848,
+        "y": 20.38818618346093
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node",
+      "initialized": false
+    },
+    {
+      "id": "1UWHFWQY0E51",
+      "type": "数据分析",
+      "position": {
+        "x": 1335.0030511231378,
+        "y": 484.7055169545848
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node",
+      "initialized": false
+    },
+    {
+      "id": "1UWHG6D900TM",
+      "type": "图文编排",
+      "position": {
+        "x": 1916.7451799017877,
+        "y": 315.9288381930394
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node",
+      "initialized": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-1UWHDHXTI8IE",
+      "type": "button",
+      "source": "1",
+      "target": "1UWHDHXTI8IE",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWHDHXTI8IE-1UWHDUQDCI9S",
+      "type": "button",
+      "source": "1UWHDHXTI8IE",
+      "target": "1UWHDUQDCI9S",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWHDHXTI8IE-1UWHDWFZX4HT",
+      "type": "button",
+      "source": "1UWHDHXTI8IE",
+      "target": "1UWHDWFZX4HT",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWHDUQDCI9S-1UWHFPFUH082",
+      "type": "button",
+      "source": "1UWHDUQDCI9S",
+      "target": "1UWHFPFUH082",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWHDWFZX4HT-1UWHFWQY0E51",
+      "type": "button",
+      "source": "1UWHDWFZX4HT",
+      "target": "1UWHFWQY0E51",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWHFPFUH082-1UWHG6D900TM",
+      "type": "button",
+      "source": "1UWHFPFUH082",
+      "target": "1UWHG6D900TM",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWHFWQY0E51-1UWHG6D900TM",
+      "type": "button",
+      "source": "1UWHFWQY0E51",
+      "target": "1UWHG6D900TM",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UWHG6D900TM-2",
+      "type": "button",
+      "source": "1UWHG6D900TM",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    }
+  ],
+  "position": [
+    -307.2874664707215,
+    -11.319583569115025
+  ],
+  "zoom": 0.5319637748386218,
+  "created_time": {
+    "$date": "2025-08-13T21:18:03.895Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "689c9371564bd3eba1eaee23"
+  },
+  "viewport": {
+    "x": -316.75107966158794,
+    "y": 6.095930816340399,
+    "zoom": 0.8705505632961245
+  },
+  "name": "智能分检2_copy",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1849.9961792244217,
+        "y": 319.8252687449436
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "1UTC17EF8ZV8",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 457,
+        "y": -77.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC18VCF35B",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 451,
+        "y": 434.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC2TP4V8S1",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1024.0220696186834,
+        "y": 78.18024865972711
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC33104TYQ",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1013.68378442371,
+        "y": 503.19864000862987
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议"
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC3ERZM0OP",
+      "type": "图文编排",
+      "initialized": false,
+      "position": {
+        "x": 1406.7839527425715,
+        "y": 325.00298919796717
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-1UTC17EF8ZV8",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC17EF8ZV8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 448,
+      "targetY": 162.16668701171875
+    },
+    {
+      "id": "vueflow__edge-1-1UTC18VCF35B",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC18VCF35B",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 442,
+      "targetY": 674.166748046875
+    },
+    {
+      "id": "vueflow__edge-1UTC17EF8ZV8-1UTC2TP4V8S1",
+      "type": "button",
+      "source": "1UTC17EF8ZV8",
+      "target": "1UTC2TP4V8S1",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 816,
+      "sourceY": 162.16668701171875,
+      "targetX": 1015.0220673930814,
+      "targetY": 267.84683795830784
+    },
+    {
+      "id": "vueflow__edge-1UTC18VCF35B-1UTC33104TYQ",
+      "type": "button",
+      "source": "1UTC18VCF35B",
+      "target": "1UTC33104TYQ",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 810,
+      "sourceY": 674.166748046875,
+      "targetX": 1004.683782198108,
+      "targetY": 692.8652293072106
+    },
+    {
+      "id": "vueflow__edge-1UTC3ERZM0OP-2",
+      "type": "button",
+      "source": "1UTC3ERZM0OP",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1831.783617143336,
+      "sourceY": 429.3362811886504,
+      "targetX": 1840.9961792244217,
+      "targetY": 436.4919557566624
+    },
+    {
+      "id": "vueflow__edge-1UTC2TP4V8S1-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC2TP4V8S1",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1353.021897242223,
+      "sourceY": 267.84683795830784,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    },
+    {
+      "id": "vueflow__edge-1UTC33104TYQ-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC33104TYQ",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1342.6834718253526,
+      "sourceY": 692.8652293072106,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    }
+  ],
+  "position": [
+    -316.75107966158794,
+    6.095930816340399
+  ],
+  "zoom": 0.8705505632961245,
+  "created_time": {
+    "$date": "2025-08-13T21:30:25.038Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "689d51bbcf3c22972a78d4ae"
+  },
+  "viewport": {
+    "x": -21.38164995707575,
+    "y": 15.55127540015664,
+    "zoom": 0.5
+  },
+  "name": "智能分检2_test_copy",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "position": {
+        "x": -583,
+        "y": 320
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start",
+      "initialized": false
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "position": {
+        "x": 1849.9961792244217,
+        "y": 319.8252687449436
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end",
+      "initialized": false
+    },
+    {
+      "id": "1UTC17EF8ZV8",
+      "type": "数据库连接",
+      "position": {
+        "x": 457,
+        "y": -77.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node",
+      "initialized": false
+    },
+    {
+      "id": "1UTC18VCF35B",
+      "type": "数据库连接",
+      "position": {
+        "x": 451,
+        "y": 434.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node",
+      "initialized": false
+    },
+    {
+      "id": "1UTC2TP4V8S1",
+      "type": "数据分析",
+      "position": {
+        "x": 1002.1968008737399,
+        "y": 8.109649004908
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议",
+        "analysis_config": {
+          "prompt_setting": "你是一个数据分析专家，请进行详细分析并给出结论和建议",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据分析 node",
+      "initialized": false
+    },
+    {
+      "id": "1UTC33104TYQ",
+      "type": "数据分析",
+      "position": {
+        "x": 1013.68378442371,
+        "y": 503.19864000862987
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议",
+        "analysis_config": {
+          "prompt_setting": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据分析 node",
+      "initialized": false
+    },
+    {
+      "id": "1UTC3ERZM0OP",
+      "type": "图文编排",
+      "position": {
+        "x": 1406.7839527425715,
+        "y": 325.00298919796717
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node",
+      "initialized": false
+    },
+    {
+      "id": "1UXB9US85CFR",
+      "type": "智能问题分拣",
+      "position": {
+        "x": -107.84830754774154,
+        "y": 163.70650304684986
+      },
+      "data": {
+        "title": "question_split",
+        "strategy": "question_split",
+        "chat_config": {
+          "file_id": "689861668ff682c22c41a1a5",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf",
+          "provider_embedding_id": "689709f5d9b69da3de537d38",
+          "top_k": 5,
+          "max_distance": 1.5,
+          "chat_prompt": ",根据知识库关系向量文档找出具体的问题如[{\"postgres\":\"故障统计分析\"},{\"mysql\":\"找出客户简称为'XX科技'的所有订单，按订单创建时间倒序排列\"}]"
+        }
+      },
+      "node_type": "agent",
+      "label": "智能问题分拣 node",
+      "initialized": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1UTC17EF8ZV8-1UTC2TP4V8S1",
+      "type": "button",
+      "source": "1UTC17EF8ZV8",
+      "target": "1UTC2TP4V8S1",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC18VCF35B-1UTC33104TYQ",
+      "type": "button",
+      "source": "1UTC18VCF35B",
+      "target": "1UTC33104TYQ",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC3ERZM0OP-2",
+      "type": "button",
+      "source": "1UTC3ERZM0OP",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC2TP4V8S1-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC2TP4V8S1",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UTC33104TYQ-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC33104TYQ",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1-1UXB9US85CFR",
+      "type": "button",
+      "source": "1",
+      "target": "1UXB9US85CFR",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UXB9US85CFR-1UTC17EF8ZV8",
+      "type": "button",
+      "source": "1UXB9US85CFR",
+      "target": "1UTC17EF8ZV8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    },
+    {
+      "id": "vueflow__edge-1UXB9US85CFR-1UTC18VCF35B",
+      "type": "button",
+      "source": "1UXB9US85CFR",
+      "target": "1UTC18VCF35B",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed"
+    }
+  ],
+  "position": [
+    -21.38164995707575,
+    15.55127540015664
+  ],
+  "zoom": 0.5,
+  "created_time": {
+    "$date": "2025-08-14T11:02:19.815Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "68a2859924cee46a58f95769"
+  },
+  "viewport": {
+    "x": -316.75107966158794,
+    "y": 6.095930816340399,
+    "zoom": 0.8705505632961245
+  },
+  "name": "智能问题分拣a",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1849.9961792244217,
+        "y": 319.8252687449436
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "2UTC17EF8ZV8",
+      "type": "问题分类",
+      "node_type": "agent",
+      "data": {
+        "title": "问题分类",
+        "strategy": "question_split",
+        "chat_config": {
+          "file_id": "689861668ff682c22c41a1a5",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf",
+          "provider_embedding_id": "689709f5d9b69da3de537d38",
+          "top_k": 5,
+          "max_distance": 1.5,
+          "chat_prompt": ",根据知识库关系向量文档找出具体的问题如:[{\"postgres\":\"故障统计分析\"},{\"mysql\":\"找出客户简称为'XX科技'的所有订单，按订单创建时间倒序排列\"}]，禁止输出其他不相关的信息,如果是pg请修改成postgres"
+        },
+        "show_think": true
+      }
+    },
+    {
+      "id": "1UTC17EF8ZV8",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 457,
+        "y": -77.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC18VCF35B",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 451,
+        "y": 434.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC2TP4V8S1",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1024.0220696186834,
+        "y": 78.18024865972711
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议",
+        "analysis_config": {
+          "promp_setting": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf"
+        },
+        "show_think": true
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC33104TYQ",
+      "type": "数据图表",
+      "initialized": false,
+      "position": {
+        "x": 1013.68378442371,
+        "y": 503.19864000862987
+      },
+      "data": {
+        "title": "report_generator",
+        "strategy": "report_generator",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议",
+        "echarts_type": "bar",
+        "show_think": true
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC3ERZM0OP",
+      "type": "图文编排",
+      "initialized": false,
+      "position": {
+        "x": 1406.7839527425715,
+        "y": 325.00298919796717
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-2UTC17EF8ZV8",
+      "type": "button",
+      "source": "1",
+      "target": "2UTC17EF8ZV8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 448,
+      "targetY": 162.16668701171875
+    },
+    {
+      "id": "vueflow__edge-2UTC17EF8ZV8-1UTC17EF8ZV8",
+      "type": "button",
+      "source": "2UTC17EF8ZV8",
+      "target": "1UTC17EF8ZV8"
+    },
+    {
+      "id": "vueflow__edge-2UTC17EF8ZV8-1UTC18VCF35B",
+      "type": "button",
+      "source": "2UTC17EF8ZV8",
+      "target": "1UTC18VCF35B",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 442,
+      "targetY": 674.166748046875
+    },
+    {
+      "id": "vueflow__edge-1UTC17EF8ZV8-1UTC2TP4V8S1",
+      "type": "button",
+      "source": "1UTC17EF8ZV8",
+      "target": "1UTC2TP4V8S1",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 816,
+      "sourceY": 162.16668701171875,
+      "targetX": 1015.0220673930814,
+      "targetY": 267.84683795830784
+    },
+    {
+      "id": "vueflow__edge-1UTC18VCF35B-1UTC33104TYQ",
+      "type": "button",
+      "source": "1UTC18VCF35B",
+      "target": "1UTC33104TYQ",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 810,
+      "sourceY": 674.166748046875,
+      "targetX": 1004.683782198108,
+      "targetY": 692.8652293072106
+    },
+    {
+      "id": "vueflow__edge-1UTC3ERZM0OP-2",
+      "type": "button",
+      "source": "1UTC3ERZM0OP",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1831.783617143336,
+      "sourceY": 429.3362811886504,
+      "targetX": 1840.9961792244217,
+      "targetY": 436.4919557566624
+    },
+    {
+      "id": "vueflow__edge-1UTC2TP4V8S1-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC2TP4V8S1",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1353.021897242223,
+      "sourceY": 267.84683795830784,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    },
+    {
+      "id": "vueflow__edge-1UTC33104TYQ-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC33104TYQ",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1342.6834718253526,
+      "sourceY": 692.8652293072106,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    }
+  ],
+  "position": [
+    -316.75107966158794,
+    6.095930816340399
+  ],
+  "zoom": 0.8705505632961245,
+  "created_time": {
+    "$date": "2025-08-05T15:24:01.683Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "68a306310e5571d8a65429ef"
+  },
+  "viewport": {
+    "x": -316.75107966158794,
+    "y": 6.095930816340399,
+    "zoom": 0.8705505632961245
+  },
+  "name": "智能分拣b",
+  "description": "智能分检",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "node_type": "start",
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1849.9961792244217,
+        "y": 319.8252687449436
+      },
+      "data": {},
+      "node_type": "end",
+      "label": "end"
+    },
+    {
+      "id": "1UTC17EF8ZV8",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 457,
+        "y": -77.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "mysql",
+          "db_user": "root",
+          "db_password": "tfzyRootDB2025",
+          "db_name": "nit_erp",
+          "db_host": "10.10.10.18",
+          "db_port": "43306",
+          "db_ref_docs": "sale_orders_stat"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC18VCF35B",
+      "type": "数据库连接",
+      "initialized": false,
+      "position": {
+        "x": 451,
+        "y": 434.5
+      },
+      "data": {
+        "title": "data_collector",
+        "strategy": "text2sql",
+        "db_config": {
+          "db_type": "postgres",
+          "db_user": "PGRoot",
+          "db_password": "Admin_202505",
+          "db_name": "bsk_dw",
+          "db_host": "10.10.10.18",
+          "db_port": "45432",
+          "db_ref_docs": "text2sql-training-docs"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据库连接 node"
+    },
+    {
+      "id": "1UTC2TP4V8S1",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1024.0220696186834,
+        "y": 78.18024865972711
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，请进行详细分析并给出结论和建议",
+        "analysis_config": {
+          "promp_setting": "你是一个数据分析专家，请进行详细分析并给出结论和建议",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC33104TYQ",
+      "type": "数据分析",
+      "initialized": false,
+      "position": {
+        "x": 1013.68378442371,
+        "y": 503.19864000862987
+      },
+      "data": {
+        "title": "data_analyzer",
+        "strategy": "data_analysis",
+        "prompt": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议",
+        "analysis_config": {
+          "promp_setting": "你是一个数据分析专家，只从问题数量维度进行分析，并给出结论和建议",
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf"
+        }
+      },
+      "node_type": "agent",
+      "label": "数据分析 node"
+    },
+    {
+      "id": "1UTC3ERZM0OP",
+      "type": "图文编排",
+      "initialized": false,
+      "position": {
+        "x": 1406.7839527425715,
+        "y": 325.00298919796717
+      },
+      "data": {
+        "title": "merge_report",
+        "strategy": "merge_report",
+        "layout_type": "t-echart_b-text"
+      },
+      "node_type": "agent",
+      "label": "图文编排 node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-1UTC17EF8ZV8",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC17EF8ZV8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 448,
+      "targetY": 162.16668701171875
+    },
+    {
+      "id": "vueflow__edge-1-1UTC18VCF35B",
+      "type": "button",
+      "source": "1",
+      "target": "1UTC18VCF35B",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 354,
+      "sourceY": 389.66668701171875,
+      "targetX": 442,
+      "targetY": 674.166748046875
+    },
+    {
+      "id": "vueflow__edge-1UTC17EF8ZV8-1UTC2TP4V8S1",
+      "type": "button",
+      "source": "1UTC17EF8ZV8",
+      "target": "1UTC2TP4V8S1",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 816,
+      "sourceY": 162.16668701171875,
+      "targetX": 1015.0220673930814,
+      "targetY": 267.84683795830784
+    },
+    {
+      "id": "vueflow__edge-1UTC18VCF35B-1UTC33104TYQ",
+      "type": "button",
+      "source": "1UTC18VCF35B",
+      "target": "1UTC33104TYQ",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 810,
+      "sourceY": 674.166748046875,
+      "targetX": 1004.683782198108,
+      "targetY": 692.8652293072106
+    },
+    {
+      "id": "vueflow__edge-1UTC3ERZM0OP-2",
+      "type": "button",
+      "source": "1UTC3ERZM0OP",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1831.783617143336,
+      "sourceY": 429.3362811886504,
+      "targetX": 1840.9961792244217,
+      "targetY": 436.4919557566624
+    },
+    {
+      "id": "vueflow__edge-1UTC2TP4V8S1-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC2TP4V8S1",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1353.021897242223,
+      "sourceY": 267.84683795830784,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    },
+    {
+      "id": "vueflow__edge-1UTC33104TYQ-1UTC3ERZM0OP",
+      "type": "button",
+      "source": "1UTC33104TYQ",
+      "target": "1UTC3ERZM0OP",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 1342.6834718253526,
+      "sourceY": 692.8652293072106,
+      "targetX": 1397.7839505169695,
+      "targetY": 429.3362811886504
+    }
+  ],
+  "position": [
+    -316.75107966158794,
+    6.095930816340399
+  ],
+  "zoom": 0.8705505632961245,
+  "created_time": {
+    "$date": "2025-08-05T15:24:01.683Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "68a584d1fdb373398eabe028"
+  },
+  "viewport": {
+    "x": 35.87036528426256,
+    "y": -51.47473221642406,
+    "zoom": 0.8706399340840428
+  },
+  "name": "agent_proxyxxxxx",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "initialized": false,
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "initialized": false,
+      "position": {
+        "x": 1000,
+        "y": 300
+      },
+      "data": {},
+      "label": "end"
+    },
+    {
+      "id": "3",
+      "type": "agent",
+      "initialized": false,
+      "position": {
+        "x": 539.7583473599052,
+        "y": 309.75268744943656
+      },
+      "data": {
+        "title": "agent"
+      },
+      "label": "agent node"
+    }
+  ],
+  "edges": [
+    {
+      "id": "vueflow__edge-1-3",
+      "type": "button",
+      "source": "1",
+      "target": "3",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 347.33318787199863,
+      "sourceY": 400.6666296106934,
+      "targetX": 530.7584853562,
+      "targetY": 410.41931706012997
+    },
+    {
+      "id": "vueflow__edge-3-2",
+      "type": "button",
+      "source": "3",
+      "target": "2",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "data": {},
+      "label": "",
+      "markerEnd": "arrowclosed",
+      "sourceX": 868.7583152053417,
+      "sourceY": 410.41931706012997,
+      "targetX": 991.0001379962948,
+      "targetY": 421.66661143344845
+    }
+  ],
+  "position": [
+    35.87036528426256,
+    -51.47473221642406
+  ],
+  "zoom": 0.8706399340840428,
+  "created_by": "1",
+  "created_time": {
+    "$date": "2025-08-20T08:18:25.907Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "68a589165716177100f9149c"
+  },
+  "name": "test...workflow",
+  "created_by": "1",
+  "created_time": {
+    "$date": "2025-08-20T08:36:38.548Z"
+  },
+  "updated_by": "2"
+}]

@@ -32,7 +32,7 @@ DB_MAX_OVERFLOW = int(os.getenv("DB_MAX_OVERFLOW", 5))
 
 # MongoDB 配置
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
-MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "workflow_analytics")
+MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "tws")
 MONGO_POOL_SIZE = int(os.getenv("MONGO_POOL_SIZE", 10))
 
 # 声明基类

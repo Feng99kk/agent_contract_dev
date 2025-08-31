@@ -60,16 +60,80 @@ class ChunkRouter(BaseRouter):
         self.router = self._register_routes()
 
     def _register_routes(self):
-        """注册所有路由处理方法"""
-        self.router.post("/uploadKnowledgeFile", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)(
-            self.upload_knowledge_file)
-        self.router.post("/parseFile", response_model=ApiResponse)(self.parse_file)
-        self.router.post("/queryChunksList", response_model=Dict[str, Any])(self.query_chunks_list)
-        self.router.post("/findChunksByParam", response_model=Dict[str, Any])(self.find_chunks_by_param)
-        self.router.post("/getChunks", response_model=ApiResponse)(self.get_chunks)
-        self.router.post("/saveChunks", response_model=ApiResponse)(self.save_chunks)
-        self.router.post("/deleteChunks", response_model=ApiResponse)(self.delete_chunks)
-        self.router.post("/queryRag", response_model=ApiResponse)(self.query_rag)
+        """注册所有路由处理方法并添加Swagger文档注解"""
+        # 上传知识文件
+        self.router.post(
+            "/uploadKnowledgeFile",
+            response_model=ApiResponse,
+            status_code=status.HTTP_201_CREATED,
+            summary="上传知识文件",
+            description="上传文档文件（如PDF、TXT等）到系统，用于后续解析和处理",
+            tags=["知识管理"]
+        )(self.upload_knowledge_file)
+
+        # 解析文件
+        self.router.post(
+            "/parseFile",
+            response_model=ApiResponse,
+            summary="解析知识文件",
+            description="对已上传的文件进行解析，提取文本内容并分割为可索引的片段",
+            tags=["知识管理"]
+        )(self.parse_file)
+
+        # 分页查询文档片段
+        self.router.post(
+            "/queryChunksList",
+            response_model=ApiResponse,
+            summary="分页查询文档片段",
+            description="分页查询已解析的文档片段列表，支持按文件ID、关键词等条件筛选",
+            tags=["文档片段管理"]
+        )(self.query_chunks_list)
+
+        # 按参数查询文档片段
+        self.router.post(
+            "/findChunksByParam",
+            response_model=ApiResponse,
+            summary="按参数查询文档片段",
+            description="根据指定参数（如文件ID、内容关键词）查询匹配的文档片段",
+            tags=["文档片段管理"]
+        )(self.find_chunks_by_param)
+
+        # 获取文档片段详情
+        self.router.post(
+            "/getChunks",
+            response_model=ApiResponse,
+            summary="获取文档片段详情",
+            description="根据片段ID或文件ID获取具体的文档片段内容",
+            tags=["文档片段管理"]
+        )(self.get_chunks)
+
+        # 保存文档片段
+        self.router.post(
+            "/saveChunks",
+            response_model=ApiResponse,
+            summary="保存文档片段",
+            description="手动创建或更新文档片段信息",
+            tags=["文档片段管理"]
+        )(self.save_chunks)
+
+        # 删除文档片段
+        self.router.post(
+            "/deleteChunks",
+            response_model=ApiResponse,
+            summary="删除文档片段",
+            description="根据片段ID或文件ID批量删除文档片段",
+            tags=["文档片段管理"]
+        )(self.delete_chunks)
+
+        # 执行RAG查询
+        self.router.post(
+            "/queryRag",
+            response_model=ApiResponse,
+            summary="执行RAG查询",
+            description="基于检索增强生成（RAG）技术，结合知识片段回答用户查询",
+            tags=["智能查询"]
+        )(self.query_rag)
+
         return self.router
 
     def build_param(self, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -191,11 +255,12 @@ class ChunkRouter(BaseRouter):
 
             # 转换为字典列表并返回结果
             dict_list = [self._to_dict(item) for item in queryset]
-            return {
-                "data": dict_list,
-                "page": ui_page,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list,
+                page=ui_page
+            )
         except Exception as e:
             logger.error(f"Error querying chunks list: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to query chunks list") from e
@@ -209,10 +274,11 @@ class ChunkRouter(BaseRouter):
             logger.info("call find_chunks_by_param")
             queryset = chunk_service.find_chunks_by_params(data)
             dict_list = [obj.to_dict() for obj in queryset]
-            return {
-                "data": dict_list,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list  # data字段填充工作流详情
+            )
         except Exception as e:
             logger.error(f"Error finding chunks by param: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to find chunks by parameters") from e

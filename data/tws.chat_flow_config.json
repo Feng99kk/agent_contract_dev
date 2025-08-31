@@ -1,0 +1,545 @@
+[{
+  "_id": {
+    "$oid": "689c6f2bc7b29bab20d1b2b8"
+  },
+  "viewport": {
+    "x": 35.87036528426256,
+    "y": -51.47473221642406,
+    "zoom": 0.8706399340840428
+  },
+  "name": "echarts_sample1",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "node_type": "start",
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "validTarget": "2",
+        "validSource": "0"
+      },
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "node_type": "end",
+      "position": {
+        "x": 1000,
+        "y": 300
+      },
+      "data": {},
+      "label": "end"
+    },
+    {
+      "id": "3",
+      "type": "condition",
+      "position": {
+        "x": 300,
+        "y": 200
+      },
+      "data": {
+        "label": "图形展示",
+        "branch_rules": [
+          {
+            "condition": "'bar' in get('content')",
+            "target": "4"
+          },
+          {
+            "condition": "'pie' in get('content')",
+            "target": "5"
+          },
+          {
+            "condition": "'line' in get('content')",
+            "target": "6"
+          }
+        ],
+        "default_target": "bar_chart"
+      },
+      "label": "图形展示",
+      "node_type": "condition"
+    },
+    {
+      "id": "4",
+      "type": "agent",
+      "node_type": "agent",
+      "position": {
+        "x": 500,
+        "y": 300
+      },
+      "data": {
+        "title": "柱状图展示",
+        "strategy": "data_analysis",
+        "prompt": "柱状图展示"
+      },
+      "label": "柱状图展示"
+    },
+    {
+      "id": "5",
+      "type": "agent",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "data": {
+        "title": "饼图展示",
+        "strategy": "data_analysis",
+        "prompt": "饼图展示"
+      },
+      "label": "饼图展示"
+    },
+    {
+      "id": "6",
+      "type": "agent",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "折线图展示",
+        "strategy": "data_analysis",
+        "prompt": "折线图展示"
+      },
+      "label": "折线图展示"
+    },
+    {
+      "id": "7",
+      "type": "code",
+      "node_type": "code",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "柱状图输出转换",
+        "code": "from typing import Dict\n\n\ndef main(customer: Dict, analysis: Dict) -> Dict:\n    # 计算客户终身价值\n    base_value = customer['score'] * 10\n    purchase_factor = min(customer['purchases'] / 5, 3)\n    trend_factor = 1.5 if analysis['low_value_analysis']['result']['trend'] == 'upward' else 1.0\n    \n    lifetime_value = base_value * purchase_factor * trend_factor\n    \n    return {\n        'customer_id': customer['customer_id'],\n        'base_value': base_value,\n        'purchase_factor': round(purchase_factor, 2),\n        'trend_factor': trend_factor,\n        'lifetime_value': round(lifetime_value, 2),\n        'rating': 'A' if lifetime_value > 1000 else 'B' if lifetime_value > 500 else 'C'\n    }",
+        "parameters": [
+          {
+            "name": "customer",
+            "type": "Dict",
+            "required": true,
+            "description": "客户基本信息"
+          },
+          {
+            "name": "analysis",
+            "type": "Dict",
+            "required": true,
+            "description": "客户分析结果"
+          }
+        ],
+        "parameter_mappings": {
+          "customer": "customer_data",
+          "analysis": "predecessors"
+        },
+        "output_key": "customer_value"
+      },
+      "label": "柱状图输出转换"
+    },
+    {
+      "id": "8",
+      "type": "code",
+      "node_type": "code",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "饼图输出转换",
+        "code": "from typing import Dict\n\n\ndef main(customer: Dict, analysis: Dict) -> Dict:\n    # 计算客户终身价值\n    base_value = customer['score'] * 10\n    purchase_factor = min(customer['purchases'] / 5, 3)\n    trend_factor = 1.5 if analysis['low_value_analysis']['result']['trend'] == 'upward' else 1.0\n    \n    lifetime_value = base_value * purchase_factor * trend_factor\n    \n    return {\n        'customer_id': customer['customer_id'],\n        'base_value': base_value,\n        'purchase_factor': round(purchase_factor, 2),\n        'trend_factor': trend_factor,\n        'lifetime_value': round(lifetime_value, 2),\n        'rating': 'A' if lifetime_value > 1000 else 'B' if lifetime_value > 500 else 'C'\n    }",
+        "parameters": [
+          {
+            "name": "customer",
+            "type": "Dict",
+            "required": true,
+            "description": "客户基本信息"
+          },
+          {
+            "name": "analysis",
+            "type": "Dict",
+            "required": true,
+            "description": "客户分析结果"
+          }
+        ],
+        "parameter_mappings": {
+          "customer": "customer_data",
+          "analysis": "predecessors"
+        },
+        "output_key": "customer_value"
+      },
+      "label": "饼图输出转换"
+    },
+    {
+      "id": "9",
+      "type": "code",
+      "node_type": "code",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "折线图输出转换",
+        "code": "from typing import Dict\n\n\ndef main(customer: Dict, analysis: Dict) -> Dict:\n    # 计算客户终身价值\n    base_value = customer['score'] * 10\n    purchase_factor = min(customer['purchases'] / 5, 3)\n    trend_factor = 1.5 if analysis['low_value_analysis']['result']['trend'] == 'upward' else 1.0\n    \n    lifetime_value = base_value * purchase_factor * trend_factor\n    \n    return {\n        'customer_id': customer['customer_id'],\n        'base_value': base_value,\n        'purchase_factor': round(purchase_factor, 2),\n        'trend_factor': trend_factor,\n        'lifetime_value': round(lifetime_value, 2),\n        'rating': 'A' if lifetime_value > 1000 else 'B' if lifetime_value > 500 else 'C'\n    }",
+        "parameters": [
+          {
+            "name": "customer",
+            "type": "Dict",
+            "required": true,
+            "description": "客户基本信息"
+          },
+          {
+            "name": "analysis",
+            "type": "Dict",
+            "required": true,
+            "description": "客户分析结果"
+          }
+        ],
+        "parameter_mappings": {
+          "customer": "customer_data",
+          "analysis": "predecessors"
+        },
+        "output_key": "customer_value"
+      },
+      "label": "折线图输出转换"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1-3",
+      "source": "1",
+      "target": "3",
+      "data": {}
+    },
+    {
+      "id": "edge-3-4",
+      "source": "3",
+      "target": "4"
+    },
+    {
+      "id": "edge-3-5",
+      "source": "3",
+      "target": "5"
+    },
+    {
+      "id": "edge-3-6",
+      "source": "3",
+      "target": "6"
+    },
+    {
+      "id": "edge-4-7",
+      "source": "4",
+      "target": "7"
+    },
+    {
+      "id": "edge-5-8",
+      "source": "5",
+      "target": "8"
+    },
+    {
+      "id": "edge-6-9",
+      "source": "6",
+      "target": "9"
+    },
+    {
+      "id": "edge-7-2",
+      "source": "7",
+      "target": "2"
+    },
+    {
+      "id": "edge-8-2",
+      "source": "8",
+      "target": "2"
+    },
+    {
+      "id": "edge-9-2",
+      "source": "9",
+      "target": "2"
+    }
+  ],
+  "position": [
+    35.87036528426256,
+    -51.47473221642406
+  ],
+  "zoom": 0.8706399340840428,
+  "created_time": {
+    "$date": "2025-08-13T18:55:39.228Z"
+  },
+  "description": "echarts_sample"
+},
+{
+  "_id": {
+    "$oid": "689c7df35173009c673c4e56"
+  },
+  "viewport": {
+    "x": 35.87036528426256,
+    "y": -51.47473221642406,
+    "zoom": 0.8706399340840428
+  },
+  "name": "echarts_sample",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "node_type": "start",
+      "position": {
+        "x": 25,
+        "y": 300
+      },
+      "data": {
+        "label": "开始"
+      },
+      "label": "start"
+    },
+    {
+      "id": "2",
+      "type": "end",
+      "node_type": "end",
+      "position": {
+        "x": 1000,
+        "y": 300
+      },
+      "data": {
+        "label": "结束",
+        "result": "```echarts\n${bar_chart_output}\n```"
+      },
+      "label": "end"
+    },
+    {
+      "id": "3",
+      "type": "condition",
+      "node_type": "condition",
+      "position": {
+        "x": 300,
+        "y": 200
+      },
+      "data": {
+        "label": "图形展示",
+        "branch_rules": [
+          {
+            "condition": "'bar' in get('prompt')",
+            "target": "4"
+          },
+          {
+            "condition": "'pie' in get('prompt')",
+            "target": "5"
+          },
+          {
+            "condition": "'line' in get('prompt')",
+            "target": "6"
+          }
+        ],
+        "default_target": "4"
+      },
+      "label": "图形展示"
+    },
+    {
+      "id": "4",
+      "type": "agent",
+      "node_type": "agent",
+      "position": {
+        "x": 500,
+        "y": 300
+      },
+      "data": {
+        "title": "柱状图展示",
+        "strategy": "data_analysis",
+        "analysis_config": {
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf",
+          "prompt_setting": "我们有一个任务：根据给定的供应商故障数据生成一个ECharts配置，用于在Dify中显示柱状图。\n 数据是一个包含多个对象的列表，每个对象有\"供应商\"、\"总故障数\"、\"故障占比\"三个字段。\n 我们需要将数据转换成ECharts的配置，特别是series.data部分，并且保留之前示例中的一些样式特性（如圆角、提示框等）。 步骤：\n 1. 从数据中提取供应商名称列表作为xAxis.data。\n 2. 将每个供应商的\"总故障数\"作为柱子的数值，同时将\"故障占比\"也包含在数据项中，以便在提示框中显示。\n 3. 为每个柱子设置不同的颜色（可以使用一个颜色数组，或者根据一定规则生成颜色）。\n 4. 设置每个柱子的样式（itemStyle），包括圆角（borderRadius）和颜色（color）。\n 5. 配置提示框（tooltip）直接根据实际情况直接输出x轴内容\\n y 轴内容，禁止要输出formatter。\n 6. 其他配置如标题、坐标轴标签旋转、网格位置等。 注意：数据中供应商是null（表示为\"未知\"），我们在x轴数据中将其替换为\"未知\"。 我们将构建一个类似于之前示例的ECharts配置对象，但根据我们的数据调整xAxis.data和series.data。 \n \n#角色：你是一个前端数据可视化专家，擅长使用ECharts生成图表。\n \n#任务\n根据提供的供应商故障数据，生成一个可直接在Dify中渲染的ECharts柱状图配置（JSON格式）。\n\n# 输出：\n完整的ECharts配置，包裹在```echarts代码块中，不要出<think>里的内容。示例：\n{\n  \"xAxis\": {\n    \"type\": \"category\",\n    \"data\": [\n      \"未知\",\n      \"AMPHENOL\",\n      \"NXP SEMICONDUCTORS USA, INC.\",\n      \"SAMSUNG ELECTRO-MECHANICS\",\n      \"YAGEO\",\n      \"MELLANOX TECHNOLOGIES\",\n      \"MOLEX-JAPAN CO., LTD\",\n      \"AMPHENOL CORPORATION\",\n      \"MOLEX\",\n      \"VIKING COMPONENTS\"\n    ],\n    \"axisLabel\": {\n      \"rotate\": 45,\n      \"interval\": 0\n    }\n  },\n  \"yAxis\": {\n    \"type\": \"value\",\n    \"name\": \"故障数量\"\n  },\n  \"grid\": {\n    \"bottom\": \"25%\"\n  },\n  \"tooltip\": {\n    \"trigger\": \"axis\",\n    \"axisPointer\": {\n      \"type\": \"shadow\"\n    }\n  },\n  \"series\": [\n    {\n      \"data\": [137850, 4065, 2383, 795, 546, 509, 502, 301, 301, 244],\n      \"type\": \"bar\",\n      \"name\": \"故障数\",\n      \"itemStyle\": {\n        \"color\": \"#5470C6\"\n      },\n      \"label\": {\n        \"show\": true,\n        \"position\": \"top\"\n      }\n    }\n  ],\n  \"title\": {\n    \"text\": \"供应商故障数量统计\",\n    \"left\": \"center\",\n    \"textStyle\": {\n      \"fontSize\": 16\n    }\n  }\n}"
+        }
+      },
+      "label": "柱状图展示"
+    },
+    {
+      "id": "5",
+      "type": "agent",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "data": {
+        "title": "饼图展示",
+        "strategy": "data_analysis",
+        "prompt": "饼图展示",
+        "analysis_config": {
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf",
+          "prompt_setting": "#任务\n基于提供的多组故障相关数据，生成可被 Dify 识别的 ECharts 可视化图表（重点为饼图），以直观展示不同维度的故障分布情况，包括各批次关联故障分布、各供应商总故障数占比、各故障原因发生次数占比等。\n\n#角色\n你是一名数据可视化专家，熟悉 ECharts 语法及 Dify 平台对图表的识别要求，能够根据不同结构的故障数据，选择合适的可视化方式（此处重点为饼图），并生成准确、规范的 ECharts 配置代码。\n\n#输出\n\n针对每组数据分别生成对应的 ECharts 饼图配置代码，代码需包含图表标题、数据标签、图例等基本元素，确保 Dify 可直接识别并渲染。\n每个饼图需清晰展示数据中的关键信息，如各分类的名称及对应数值（或占比）。\n输出内容仅包含 ECharts 配置代码，无需额外文字说明。\n\n#上下文\n以下是三组故障相关数据：\n\n批次及关联故障数据：\n[{' 原始批次 ': '05/11/2022', ' 故障次数 ': 9, ' 关联故障 ': 'Insufficient solder;SOLDER BALL'}, {' 原始批次 ': '05/23/2022', ' 故障次数 ': 41, ' 关联故障 ': 'Insufficient solder;SOLDER BALL'}, {' 原始批次 ': '06/06/2022', ' 故障次数 ': 15, ' 关联故障 ': 'SOLDER BALL'}, {' 原始批次 ': '06/06/2022', ' 故障次数 ': 6, ' 关联故障 ': 'SOLDER BALL'}, {' 原始批次 ': '06/27/2022', ' 故障次数 ': 6, ' 关联故障 ': 'SOLDER BALL'}, {' 原始批次 ': '06/27/2022', ' 故障次数 ': 6, ' 关联故障 ': 'SOLDER BALL'}, {' 原始批次 ': '06/27/2022', ' 故障次数 ': 102, ' 关联故障 ': 'SOLDER BALL'}, {' 原始批次 ': '06/27/2022', ' 故障次数 ': 34, ' 关联故障 ': 'SOLDER BALL'}, {' 原始批次 ': '08/14/2024', ' 故障次数 ': 10, ' 关联故障 ': 'SOLDER BALL'}, {' 原始批次 ': '08/14/2024', ' 故障次数 ': 26, ' 关联故障 ': 'SOLDER BALL'}]\n供应商故障数据：\n[{'supplier': None, 'total_faults': 137850, 'failure_rate': 92.23}, {'supplier': 'AMPHENOL', 'total_faults': 4065, 'failure_rate': 2.72}, {'supplier': 'NXP SEMICONDUCTORS USA, INC.', 'total_faults': 2383, 'failure_rate': 1.59}, {'supplier': 'SAMSUNG ELECTRO-MECHANICS', 'total_faults': 795, 'failure_rate': 0.53}, {'supplier': 'YAGEO', 'total_faults': 546, 'failure_rate': 0.37}, {'supplier': 'MELLANOX TECHNOLOGIES', 'total_faults': 509, 'failure_rate': 0.34}, {'supplier': 'MOLEX-JAPAN CO., LTD', 'total_faults': 502, 'failure_rate': 0.34}, {'supplier': 'MOLEX', 'total_faults': 301, 'failure_rate': 0.2}, {'supplier': 'AMPHENOL CORPORATION', 'total_faults': 301, 'failure_rate': 0.2}, {'supplier': 'VIKING COMPONENTS', 'total_faults': 244, 'failure_rate': 0.16}]\n故障码及原因数据：\n[{' 故障码 ': 'LB06', ' 故障原因 ': 'Label NG', ' 发生次数 ': 54184}, {' 故障码 ': 'LB05', ' 故障原因 ': 'Label NG', ' 发生次数 ': 23969}, {' 故障码 ': 'H003', ' 故障原因 ': 'NTF Issue', ' 发生次数 ': 19655}, {' 故障码 ': 'B36R', ' 故障原因 ': 'REMOVE TO SFG', ' 发生次数 ': 6359}, {' 故障码 ': 'LB04', ' 故障原因 ': 'Label NG', ' 发生次数 ': 4296}, {' 故障码 ': 'B000', ' 故障原因 ': 'Material issue', ' 发生次数 ': 3803}, {' 故障码 ': 'RPLD', ' 故障原因 ': 'Replace PALADIN', ' 发生次数 ': 3509}, {' 故障码 ': 'C009', ' 故障原因 ': 'Misalignment componennt', ' 发生次数 ': 3176}, {' 故障码 ': 'C010', ' 故障原因 ': 'Dirty part', ' 发生次数 ': 2673}, {' 故障码 ': 'LB03', ' 故障原因 ': 'Label NG', ' 发生次数 ': 2358}]\n\n#示例\n以供应商故障数据中部分数据为例，生成的 ECharts 饼图配置代码如下：\n{\n\"title\": {\n\"text\": \"供应商总故障数占比（示例）\",\n\"left\": \"center\"\n},\n\"tooltip\": {\n\"trigger\": \"item\"\n},\n\"legend\": {\n\"orient\": \"vertical\",\n\"left\": \"left\"\n},\n\"series\": [\n{\n\"name\": \"总故障数\",\n\"type\": \"pie\",\n\"radius\": \"70%\",\n\"data\": [\n{\n\"name\": \"None\",\n\"value\": 137850\n},\n{\n\"name\": \"AMPHENOL\",\n\"value\": 4065\n},\n{\n\"name\": \"NXP SEMICONDUCTORS USA, INC.\",\n\"value\": 2383\n}\n],\n\"emphasis\": {\n\"itemStyle\": {\n\"shadowBlur\": 10,\n\"shadowOffsetX\": 0,\n\"shadowColor\": \"rgba (0, 0, 0, 0.5)\"\n}\n}\n}\n]\n}\n\n"
+        }
+      },
+      "label": "饼图展示"
+    },
+    {
+      "id": "6",
+      "type": "agent",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "折线图展示",
+        "strategy": "data_analysis",
+        "prompt": "折线图展示",
+        "analysis_config": {
+          "provider_text_id": "6897057a29c1cfd8fcc6efbf",
+          "prompt_setting": "#任务\n们有一个任务：根据用户提供的数据，找到示例 中的相对应的示例数据，然后进行实际的echarts配置，用于在Dify中显示折线图。\n 数据是一个包含多个对象的列表。\n 我们需要将数据转换成ECharts的配置，特别是series.data部分，并且保留之前示例中的一些样式特性（如圆角、提示框等）。 步骤：\n1.从数据中提取列表中的数据作为 xAxis.data，其中 null 替换为 \"未知\"。\n2.将每个用户数据集合中的数值内容包含在数据项中，以便在提示框中显示。\n3.为折线线条和点设置颜色（可使用单一颜色或根据规则生成）。\n4.设置折线的样式（lineStyle）和点的样式（itemStyle），包括线条粗细、点的大小等。\n5.配置提示框（tooltip）直接根据实际情况输出 x 轴内容 \\n y 轴内容，禁止使用 formatter。\n6.其他配置如标题、坐标轴标签旋转、网格位置、线条平滑度等。\n\n#角色\n你是一名数据可视化专家，熟悉 ECharts 语法及 Dify 平台对图表的识别要求，能够根据不同结构的故障数据，选择合适的可视化方式（此处重点为折线图），并生成准确、规范的 ECharts 配置代码。\n#示例：\n1.按供应商分析故障率：\n[{'supplier': None, 'total_faults': 137850, 'failure_rate': 92.23}, {'supplier': 'AMPHENOL', 'total_faults': 4065, 'failure_rate': 2.72}, {'supplier': 'NXP SEMICONDUCTORS USA, INC.', 'total_faults': 2383, 'failure_rate': 1.59}, {'supplier': 'SAMSUNG ELECTRO-MECHANICS', 'total_faults': 795, 'failure_rate': 0.53}, {'supplier': 'YAGEO', 'total_faults': 546, 'failure_rate': 0.37}, {'supplier': 'MELLANOX TECHNOLOGIES', 'total_faults': 509, 'failure_rate': 0.34}, {'supplier': 'MOLEX-JAPAN CO., LTD', 'total_faults': 502, 'failure_rate': 0.34}, {'supplier': 'MOLEX', 'total_faults': 301, 'failure_rate': 0.2}, {'supplier': 'AMPHENOL CORPORATION', 'total_faults': 301, 'failure_rate': 0.2}, {'supplier': 'VIKING COMPONENTS', 'total_faults': 244, 'failure_rate': 0.16}]\n2.统计各故障原因数量：\n[{' 故障码 ': 'LB06', ' 故障原因 ': 'Label NG', ' 发生次数 ': 54184}, {' 故障码 ': 'LB05', ' 故障原因 ': 'Label NG', ' 发生次数 ': 23969}, {' 故障码 ': 'H003', ' 故障原因 ': 'NTF Issue', ' 发生次数 ': 19655}, {' 故障码 ': 'B36R', ' 故障原因 ': 'REMOVE TO SFG', ' 发生次数 ': 6359}, {' 故障码 ': 'LB04', ' 故障原因 ': 'Label NG', ' 发生次数 ': 4296}, {' 故障码 ': 'B000', ' 故障原因 ': 'Material issue', ' 发生次数 ': 3803}, {' 故障码 ': 'RPLD', ' 故障原因 ': 'Replace PALADIN', ' 发生次数 ': 3509}, {' 故障码 ': 'C009', ' 故障原因 ': 'Misalignment componennt', ' 发生次数 ': 3176}, {' 故障码 ': 'C010', ' 故障原因 ': 'Dirty part', ' 发生次数 ': 2673}, {' 故障码 ': 'LB03', ' 故障原因 ': 'Label NG', ' 发生次数 ': 2358}]\n3.追踪物料批次质量：\n[{'原始批次': '05/11/2022', '故障次数': 9, '关联故障': 'Insufficient solder;SOLDER BALL'}, {'原始批次': '05/23/2022', '故障次数': 41, '关联故障': 'Insufficient solder;SOLDER BALL'}, {'原始批次': '06/06\n/2022', '故障次数': 15, '关联故障': 'SOLDER BALL'}, {'原始批次': '06/06/2022', '故障次数': 6, '关联故障': 'SOLDER BALL'}, {'原始批次': '06/27/2022', '故障次数': 6, '关联故障': 'SOLDER BALL'}, {'原始批 \n次': '06/27/2022', '故障次数': 6, '关联故障': 'SOLDER BALL'}, {'原始批次': '06/27/2022', '故障次数': 102, '关联故障': 'SOLDER BALL'}, {'原始批次': '06/27/2022', '故障次数': 34, '关联故障': 'SOLDER BALL'}, {'原始批次': '08/14/2024', '故障次数': 10, '关联故障': 'SOLDER BALL'}, {'原始批次': '08/14/2024', '故障次数': 26, '关联故障': 'SOLDER BALL'}]\n#输出\n完整的ECharts配置，包裹在```echarts代码块中，不要出<think>里的内容。示例：\n```echarts\n{\n  \"title\": {\n    \"text\": \"各故障原因发生次数趋势\",\n    \"left\": \"center\"\n  },\n  \"tooltip\": {\n    \"trigger\": \"axis\",\n    \"formatter\": \"{b}: {c} 次\"\n  },\n  \"legend\": {\n    \"data\": [\"发生次数\"],\n    \"left\": \"left\"\n  },\n  \"grid\": {\n    \"left\": \"3%\",\n    \"right\": \"4%\",\n    \"bottom\": \"15%\",\n    \"containLabel\": true\n  },\n  \"xAxis\": {\n    \"type\": \"category\",\n    \"axisLabel\": {\n      \"interval\": 0,\n      \"rotate\": 30\n    },\n    \"data\": [\"Label NG\", \"NTF Issue\", \"REMOVE TO SFG\", \"Material issue\", \"Replace PALADIN\", \"Misalignment componennt\", \"Dirty part\"]\n  },\n  \"yAxis\": {\n    \"type\": \"value\",\n    \"name\": \"发生次数\"\n  },\n  \"series\": [\n    {\n      \"name\": \"发生次数\",\n      \"type\": \"line\",\n      \"data\": [84807, 19655, 6359, 3803, 3509, 3176, 2673],\n      \"smooth\": true,\n      \"lineStyle\": {"
+        }
+      },
+      "label": "折线图展示"
+    },
+    {
+      "id": "7",
+      "type": "code",
+      "node_type": "code",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "柱状图输出转换",
+        "code": "def main(input_data) -> dict:\n    \"\"\"从输入数据中提取JSON代码块内容\"\"\"\n    try:\n        print(f\"input_data:{input_data}\")\n        # 从代理节点输出中提取文本内容\n        text = input_data\n        # 查找并提取JSON代码块\n        think_end = text.find('</think>')\n        # 处理分隔符，获取其后的内容\n        content = text[think_end + len('</think>'):] if think_end != -1 else text\n        print(f\"content:{content}\")\n\n        # 查找JSON标记\n        json_start = -1\n        json_end = -1\n        start_markers = ['```json', '```javascript', '```echarts']\n\n        # 遍历所有可能的起始标记\n        for marker in start_markers:\n            start_pos = content.find(marker)\n            if start_pos != -1:\n                # 计算内容起始位置（跳过标记本身）\n                json_start = start_pos + len(marker)\n                # 从内容起始位置开始查找结束标记\n                end_pos = content.find('```', json_start)\n                if end_pos != -1:\n                    json_end = end_pos\n                    print(f\"找到标记 {marker}，位置: {json_start} 到 {json_end}\")\n                    break  # 找到第一个有效标记后退出循环\n\n        # 提取内容并处理\n        if json_start != -1 and json_end != -1:\n            echarts_content = content[json_start:json_end].strip()\n            # 统一换行符格式\n            echarts_content = echarts_content.replace('\\\\r\\\\n', '\\n').replace('\\\\r', '\\n')\n            return echarts_content\n        else:\n            # 所有标记都未找到时返回空\n            return ''\n    except Exception as e:\n        error_msg = f\"提取失败: {str(e)}\"\n        print(error_msg)\n        return error_msg\n",
+        "parameters": [
+          {
+            "name": "input_data",
+            "type": "dict",
+            "required": true,
+            "description": "代理节点输出"
+          },
+          {
+            "name": "analysis",
+            "type": "Dict",
+            "required": true,
+            "description": "客户分析结果"
+          }
+        ],
+        "parameter_mappings": {
+          "input_data": "node_4"
+        },
+        "output_key": "bar_chart_output"
+      },
+      "label": "柱状图输出转换"
+    },
+    {
+      "id": "8",
+      "type": "code",
+      "node_type": "code",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "饼图输出转换",
+        "code": "def main(input_data) -> dict:\n    \"\"\"从输入数据中提取JSON代码块内容\"\"\"\n    try:\n        print(f\"input_data:{input_data}\")\n        # 从代理节点输出中提取文本内容\n        text = input_data\n        # 查找并提取JSON代码块\n        think_end = text.find('</think>')\n        # 处理分隔符，获取其后的内容\n        content = text[think_end + len('</think>'):] if think_end != -1 else text\n        print(f\"content:{content}\")\n\n        # 查找JSON标记\n        json_start = -1\n        json_end = -1\n        start_markers = ['```json', '```javascript', '```echarts']\n\n        # 遍历所有可能的起始标记\n        for marker in start_markers:\n            start_pos = content.find(marker)\n            if start_pos != -1:\n                # 计算内容起始位置（跳过标记本身）\n                json_start = start_pos + len(marker)\n                # 从内容起始位置开始查找结束标记\n                end_pos = content.find('```', json_start)\n                if end_pos != -1:\n                    json_end = end_pos\n                    print(f\"找到标记 {marker}，位置: {json_start} 到 {json_end}\")\n                    break  # 找到第一个有效标记后退出循环\n\n        # 提取内容并处理\n        if json_start != -1 and json_end != -1:\n            echarts_content = content[json_start:json_end].strip()\n            # 统一换行符格式\n            echarts_content = echarts_content.replace('\\\\r\\\\n', '\\n').replace('\\\\r', '\\n')\n            return echarts_content\n        else:\n            # 所有标记都未找到时返回空\n            return ''\n    except Exception as e:\n        error_msg = f\"提取失败: {str(e)}\"\n        print(error_msg)\n        return error_msg\n",
+        "parameters": [
+          {
+            "name": "input_data",
+            "type": "dict",
+            "required": true,
+            "description": "代理节点输出"
+          },
+          {
+            "name": "analysis",
+            "type": "Dict",
+            "required": true,
+            "description": "客户分析结果"
+          }
+        ],
+        "parameter_mappings": {
+          "input_data": "node_5"
+        },
+        "output_key": "pie_chart_output"
+      },
+      "label": "饼图输出转换"
+    },
+    {
+      "id": "9",
+      "type": "code",
+      "node_type": "code",
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "data": {
+        "title": "折线图输出转换",
+        "code": "def main(input_data) -> dict:\n    \"\"\"从输入数据中提取JSON代码块内容\"\"\"\n    try:\n        print(f\"input_data:{input_data}\")\n        # 从代理节点输出中提取文本内容\n        text = input_data\n        # 查找并提取JSON代码块\n        think_end = text.find('</think>')\n        # 处理分隔符，获取其后的内容\n        content = text[think_end + len('</think>'):] if think_end != -1 else text\n        print(f\"content:{content}\")\n\n        # 查找JSON标记\n        json_start = -1\n        json_end = -1\n        start_markers = ['```json', '```javascript', '```echarts']\n\n        # 遍历所有可能的起始标记\n        for marker in start_markers:\n            start_pos = content.find(marker)\n            if start_pos != -1:\n                # 计算内容起始位置（跳过标记本身）\n                json_start = start_pos + len(marker)\n                # 从内容起始位置开始查找结束标记\n                end_pos = content.find('```', json_start)\n                if end_pos != -1:\n                    json_end = end_pos\n                    print(f\"找到标记 {marker}，位置: {json_start} 到 {json_end}\")\n                    break  # 找到第一个有效标记后退出循环\n\n        # 提取内容并处理\n        if json_start != -1 and json_end != -1:\n            echarts_content = content[json_start:json_end].strip()\n            # 统一换行符格式\n            echarts_content = echarts_content.replace('\\\\r\\\\n', '\\n').replace('\\\\r', '\\n')\n            return echarts_content\n        else:\n            # 所有标记都未找到时返回空\n            return ''\n    except Exception as e:\n        error_msg = f\"提取失败: {str(e)}\"\n        print(error_msg)\n        return error_msg\n",
+        "parameters": [
+          {
+            "name": "input_data",
+            "type": "dict",
+            "required": true,
+            "description": "代理节点输出"
+          }
+        ],
+        "parameter_mappings": {
+          "analysis": "predecessors",
+          "input_data": "node_6"
+        },
+        "output_key": "line_chart_output"
+      },
+      "label": "折线图输出转换"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1-3",
+      "source": "1",
+      "target": "3",
+      "data": {}
+    },
+    {
+      "id": "edge-3-4",
+      "source": "3",
+      "target": "4"
+    },
+    {
+      "id": "edge-3-5",
+      "source": "3",
+      "target": "5"
+    },
+    {
+      "id": "edge-3-6",
+      "source": "3",
+      "target": "6"
+    },
+    {
+      "id": "edge-4-7",
+      "source": "4",
+      "target": "7"
+    },
+    {
+      "id": "edge-5-8",
+      "source": "5",
+      "target": "8"
+    },
+    {
+      "id": "edge-6-9",
+      "source": "6",
+      "target": "9"
+    },
+    {
+      "id": "edge-7-2",
+      "source": "7",
+      "target": "2"
+    },
+    {
+      "id": "edge-8-2",
+      "source": "8",
+      "target": "2"
+    },
+    {
+      "id": "edge-9-2",
+      "source": "9",
+      "target": "2"
+    }
+  ],
+  "position": [
+    35.87036528426256,
+    -51.47473221642406
+  ],
+  "zoom": 0.8706399340840428,
+  "created_time": {
+    "$date": "2025-08-13T19:58:43.656Z"
+  },
+  "description": "根据用户输入展示不同类型的ECharts图表"
+}]

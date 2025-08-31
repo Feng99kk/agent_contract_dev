@@ -1,0 +1,79 @@
+故障码,故障原因,发生次数
+LB06,Label NG,54184
+LB05,Label NG,23969
+H003,NTF Issue,19655
+B36R,REMOVE TO SFG,6359
+LB04,Label NG,4296
+B000,Material issue,3803
+RPLD,Replace PALADIN,3509
+C009,Misalignment componennt,3176
+C010,Dirty part,2673
+LB03,Label NG,2358
+B001,Customer approved Scrap,2324
+AS00,Assembly issue,2161
+C013,SOLDER BALL,1978
+C004,Empty solder,1958
+E022,Deformed material,1543
+E002,Material damage,1517
+B006,Material issue no found abnormal,1196
+AS01,Re-assembly,1150
+LB01,Label NG,1134
+H005,Check VI No Issue,1027
+CLE02,THIEU THIEC,907
+C003,Solder bridge,904
+CLE00,CLEAN PCB BY SOLDER BRIDGE,858
+RPCBA,Replace PCBA,814
+WRF,Wrong FW,742
+H004,Reflow,714
+C033,CHANGE SHAPE,579
+SCR00,CAC LOI LIEN QUAN DEN OC NG,467
+C031,Scratch PCB,395
+C011,TOMBSTONE,336
+B004,Deform,311
+BURNMARK,CONNECTOR PIN BURN MARK\t,260
+C012,Material upside down,235
+C005,HIGHT PIN,221
+C008,Missing material,195
+C007,Wrong polarity,192
+GAP,KHE HO,175
+CLE01,CLEAN pcb,139
+C016,Insufficient solder,125
+C018,Excess soldering,98
+GL00,Thermal paste NG,89
+LBBRK,LABLE BRACKET NG,72
+RW001,Rework to WO for repair,68
+C017,BENT PIN,67
+JC14,Crack or damage issue,46
+C022,Floated part,42
+BRK00,Bracket NG,41
+C028,Scratch component,39
+C024,The part side stands,34
+ERPD,PD Create wrong R,33
+SCR03,Thi?u ?c,29
+BHSK00,HSK NG,24
+PP10,PUSH PIN FAILED,23
+XV01,XUOC,22
+OP00,Error operation-Thao tac cong nhan loi,21
+HSK00,Heatsink NG,21
+MB01,material marking faint,19
+NTF,,18
+SM003,SPI lack solder,14
+C035,Excess part,11
+ST_PCB,Sorting PCB,11
+C0SB,VI solder balls,11
+C001,Other Defect,10
+,,9
+SCR02,OC NOI CAO,9
+B005,Material ESD or EOS issue,7
+C006,Wrong material,7
+B002,PCB Open issue,6
+BLI01,Blister material,5
+C020,INSUFFICIENT SOLDER,5
+MCN,ME CONG NGUON,4
+TCNG,Tay c?m NG ,2
+WMPN,Wrong manufacture PN,2
+MK00,Skip material,2
+DIR01,DIRTY PCB,1
+CLE09,Clean pcb,1
+BOX NG,BOX NG,1
+B012,Turn Over,1

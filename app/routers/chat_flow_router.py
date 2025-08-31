@@ -30,15 +30,62 @@ class ChatFlowRouter(BaseRouter):
         self.router = self._register_routes()
 
     def _register_routes(self):
-        """注册所有路由处理方法"""
-        self.router.post("/runChatFlow", response_model=ApiResponse)(self.run_chat_flow)
-        self.router.post("/queryChatFlowConfigList", response_model=Dict[str, Any])(self.query_chat_flow_config_list)
-        self.router.post("/findChatFlowConfigByParam", response_model=Dict[str, Any])(
-            self.find_chat_flow_config_by_param)
-        self.router.post("/saveChatFlowConfig", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)(
-            self.save_chat_flow_config)
-        self.router.post("/updateChatFlowConfig", response_model=ApiResponse)(self.update_chat_flow_config)
-        self.router.post("/deleteChatFlowConfig", response_model=ApiResponse)(self.delete_chat_flow_config)
+        """注册所有路由处理方法并添加Swagger文档注解"""
+        # 执行聊天工作流
+        self.router.post(
+            "/runChatFlow",
+            response_model=ApiResponse,
+            summary="执行聊天工作流",
+            description="根据工作流名称执行对应的聊天工作流，返回执行结果",
+            tags=["聊天工作流"]
+        )(self.run_chat_flow)
+
+        # 分页查询配置列表
+        self.router.post(
+            "/queryChatFlowConfigList",
+            response_model=ApiResponse,
+            summary="分页查询聊天流程配置",
+            description="分页查询聊天工作流配置列表，支持条件筛选",
+            tags=["聊天工作流配置"]
+        )(self.query_chat_flow_config_list)
+
+        # 按参数查询配置
+        self.router.post(
+            "/findChatFlowConfigByParam",
+            response_model=ApiResponse,
+            summary="按参数查询聊天流程配置",
+            description="根据指定参数查询匹配的聊天工作流配置",
+            tags=["聊天工作流配置"]
+        )(self.find_chat_flow_config_by_param)
+
+        # 保存配置
+        self.router.post(
+            "/saveChatFlowConfig",
+            response_model=ApiResponse,
+            status_code=status.HTTP_201_CREATED,
+            summary="创建聊天流程配置",
+            description="新增聊天工作流配置并保存到数据库",
+            tags=["聊天工作流配置"]
+        )(self.save_chat_flow_config)
+
+        # 更新配置
+        self.router.post(
+            "/updateChatFlowConfig",
+            response_model=ApiResponse,
+            summary="更新聊天流程配置",
+            description="根据ID更新已有的聊天工作流配置",
+            tags=["聊天工作流配置"]
+        )(self.update_chat_flow_config)
+
+        # 删除配置
+        self.router.post(
+            "/deleteChatFlowConfig",
+            response_model=ApiResponse,
+            summary="删除聊天流程配置",
+            description="根据ID删除指定的聊天工作流配置",
+            tags=["聊天工作流配置"]
+        )(self.delete_chat_flow_config)
+
         return self.router
 
     def build_param(self, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -154,11 +201,12 @@ class ChatFlowRouter(BaseRouter):
             dict_list = [self._to_dict(obj) for obj in queryset]
             logger.info(f"查询到的工作流配置: {dict_list}")
 
-            return {
-                "data": dict_list,
-                "page": ui_page,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list,
+                page=ui_page
+            )
         except Exception as e:
             logger.error(f"查询工作流配置列表失败: {str(e)}", exc_info=True)
             raise DatabaseException(f"查询工作流配置列表失败: {str(e)}") from e
@@ -176,10 +224,11 @@ class ChatFlowRouter(BaseRouter):
             dict_list = [obj.to_dict() for obj in queryset]
             logger.info(f"查询结果: {dict_list}")
 
-            return {
-                "data": dict_list,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list  # data字段填充工作流详情
+            )
         except Exception as e:
             logger.error(f"查询工作流配置失败: {str(e)}", exc_info=True)
             raise DatabaseException(f"查询工作流配置失败: {str(e)}") from e

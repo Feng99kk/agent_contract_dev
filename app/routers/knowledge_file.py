@@ -26,14 +26,62 @@ class KnowledgeFileRouter(BaseRouter):
         self.router = self._register_routes()
 
     def _register_routes(self):
-        """注册所有路由处理方法"""
-        self.router.post("/queryKnowledgeFileList", response_model=Dict[str, Any])(self.query_knowledge_file_list)
-        self.router.post("/findKnowledgeFileByParam", response_model=Dict[str, Any])(self.find_knowledge_file_by_param)
-        self.router.post("/saveKnowledgeFile", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)(
-            self.save_knowledge_file)
-        self.router.post("/updateKnowledgeFile", response_model=ApiResponse)(self.update_knowledge_file)
-        self.router.post("/deleteKnowledgeFile", response_model=ApiResponse)(self.delete_knowledge_file)
-        self.router.post("/getKnowledgeFile", response_model=ApiResponse)(self.get_knowledge_file)
+        """注册所有路由处理方法并添加Swagger文档注解"""
+        # 分页查询知识文件列表
+        self.router.post(
+            "/queryKnowledgeFileList",
+            response_model=ApiResponse,
+            summary="分页查询知识文件列表",
+            description="分页查询系统中已上传的知识文件列表，支持按文件名、类型、上传时间等条件筛选",
+            tags=["知识管理"]
+        )(self.query_knowledge_file_list)
+
+        # 按参数查询知识文件
+        self.router.post(
+            "/findKnowledgeFileByParam",
+            response_model=ApiResponse,
+            summary="按参数查询知识文件",
+            description="根据指定参数（如文件ID、文件名、文件类型）查询匹配的知识文件信息",
+            tags=["知识管理"]
+        )(self.find_knowledge_file_by_param)
+
+        # 保存知识文件
+        self.router.post(
+            "/saveKnowledgeFile",
+            response_model=ApiResponse,
+            status_code=status.HTTP_201_CREATED,
+            summary="保存知识文件信息",
+            description="创建新的知识文件记录（通常与文件上传配合使用）",
+            tags=["知识管理"]
+        )(self.save_knowledge_file)
+
+        # 更新知识文件
+        self.router.post(
+            "/updateKnowledgeFile",
+            response_model=ApiResponse,
+            summary="更新知识文件信息",
+            description="修改知识文件的元数据（如文件名、描述、标签等）",
+            tags=["知识管理"]
+        )(self.update_knowledge_file)
+
+        # 删除知识文件
+        self.router.post(
+            "/deleteKnowledgeFile",
+            response_model=ApiResponse,
+            summary="删除知识文件",
+            description="根据文件ID删除知识文件及其关联的文档片段",
+            tags=["知识管理"]
+        )(self.delete_knowledge_file)
+
+        # 获取知识文件详情
+        self.router.post(
+            "/getKnowledgeFile",
+            response_model=ApiResponse,
+            summary="获取知识文件详情",
+            description="根据文件ID查询知识文件的详细信息，包括元数据和关联的文档片段统计",
+            tags=["知识管理"]
+        )(self.get_knowledge_file)
+
         return self.router
 
     def build_param(self, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -67,11 +115,12 @@ class KnowledgeFileRouter(BaseRouter):
 
             # 转换为字典列表并返回结果
             dict_list = [self._to_dict(item) for item in queryset]
-            return {
-                "data": dict_list,
-                "page": ui_page,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list,
+                page=ui_page
+            )
         except Exception as e:
             logger.error(f"Error querying knowledge file list: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to query knowledge file list") from e
@@ -85,10 +134,11 @@ class KnowledgeFileRouter(BaseRouter):
             logger.info("call find_knowledge_file_by_param")
             queryset = file_service.find_knowledge_file_by_param(data)
             dict_list = [obj.to_dict() for obj in queryset]
-            return {
-                "data": dict_list,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list  # data字段填充工作流详情
+            )
         except Exception as e:
             logger.error(f"Error finding knowledge file by param: {str(e)}", exc_info=True)
             raise DatabaseException("Failed to find knowledge file by parameters") from e

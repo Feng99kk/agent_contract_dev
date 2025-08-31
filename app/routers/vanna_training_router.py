@@ -37,15 +37,71 @@ class VannaTrainingRouter(BaseRouter):
 
     def _register_routes(self):
         """注册所有路由处理方法"""
-        self.router.post("/uploadFile", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)(
-            self.upload_file)
-        self.router.post("/runTraining", response_model=ApiResponse)(self.run_training)
-        self.router.post("/queryTrainingFilesList", response_model=Dict[str, Any])(self.query_training_files_list)
-        self.router.post("/findTrainingFilesByParam", response_model=Dict[str, Any])(self.find_training_files_by_param)
-        self.router.post("/saveTrainingFiles", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)(
-            self.save_training_files)
-        self.router.post("/updateTrainingFiles", response_model=ApiResponse)(self.update_training_files)
-        self.router.post("/deleteTrainingFiles", response_model=ApiResponse)(self.delete_training_files)
+        # 上传训练文件
+        self.router.post(
+            "/uploadFile",
+            response_model=ApiResponse,
+            status_code=status.HTTP_201_CREATED,
+            summary="上传训练文件",
+            description="上传模型训练所需的文件（如CSV、TXT等格式的训练数据）",
+            tags=["模型训练管理"]
+        )(self.upload_file)
+
+        # 执行模型训练
+        self.router.post(
+            "/runTraining",
+            response_model=ApiResponse,
+            summary="执行模型训练",
+            description="基于已上传的训练文件启动模型训练任务，支持指定训练参数和模型配置",
+            tags=["模型训练管理"]
+        )(self.run_training)
+
+        # 分页查询训练文件列表
+        self.router.post(
+            "/queryTrainingFilesList",
+            response_model=Dict[str, Any],
+            summary="分页查询训练文件列表",
+            description="分页查询系统中已上传的训练文件，支持按文件名、类型、上传时间等条件筛选",
+            tags=["训练文件管理"]
+        )(self.query_training_files_list)
+
+        # 按参数查询训练文件
+        self.router.post(
+            "/findTrainingFilesByParam",
+            response_model=Dict[str, Any],
+            summary="按参数查询训练文件",
+            description="根据指定参数（如文件ID、名称、类型）查询匹配的训练文件信息",
+            tags=["训练文件管理"]
+        )(self.find_training_files_by_param)
+
+        # 保存训练文件信息
+        self.router.post(
+            "/saveTrainingFiles",
+            response_model=ApiResponse,
+            status_code=status.HTTP_201_CREATED,
+            summary="保存训练文件信息",
+            description="创建新的训练文件记录（通常与文件上传操作配合使用）",
+            tags=["训练文件管理"]
+        )(self.save_training_files)
+
+        # 更新训练文件信息
+        self.router.post(
+            "/updateTrainingFiles",
+            response_model=ApiResponse,
+            summary="更新训练文件信息",
+            description="修改训练文件的元数据（如文件名、描述、标签、训练用途等）",
+            tags=["训练文件管理"]
+        )(self.update_training_files)
+
+        # 删除训练文件
+        self.router.post(
+            "/deleteTrainingFiles",
+            response_model=ApiResponse,
+            summary="删除训练文件",
+            description="根据文件ID删除训练文件及其关联的元数据记录",
+            tags=["训练文件管理"]
+        )(self.delete_training_files)
+
         return self.router
 
     def build_param(self, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -188,8 +244,7 @@ class VannaTrainingRouter(BaseRouter):
 
     async def query_training_files_list(
             self,
-            data: Dict[str, Any],
-            db=Depends(get_db)
+            data: Dict[str, Any]
     ):
         """分页查询训练文件列表"""
         try:
@@ -220,11 +275,12 @@ class VannaTrainingRouter(BaseRouter):
             dict_list = [self._to_dict(obj) for obj in queryset if obj.get("is_directory") is True]
             logger.info(f"to_dict from data: {dict_list}")
 
-            return {
-                "data": dict_list,
-                "page": ui_page,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list,
+                page=ui_page
+            )
         except Exception as e:
             logger.error(f"查询训练数据失败: {str(e)}", exc_info=True)
             raise DatabaseException(f"查询训练数据失败: {str(e)}") from e
@@ -238,10 +294,11 @@ class VannaTrainingRouter(BaseRouter):
             logger.info("call find_training_files_by_param")
             queryset = training_service.find_training_files_by_param(data)
             dict_list = [obj.to_dict() for obj in queryset]
-            return {
-                "data": dict_list,
-                "status": "success"
-            }
+            return ApiResponse(
+                status=200,
+                message="success",
+                data=dict_list  # data字段填充工作流详情
+            )
         except Exception as e:
             logger.error(f"查询训练文件失败: {str(e)}", exc_info=True)
             raise DatabaseException(f"查询训练文件失败: {str(e)}") from e

@@ -1,0 +1,72 @@
+[{
+  "_id": {
+    "$oid": "6897057a29c1cfd8fcc6efbf"
+  },
+  "model_name": "qwen3:32b",
+  "model_type": "text",
+  "provider_type": "OLLAMA",
+  "base_url": "http://10.10.10.16:11434",
+  "token_number": 347248,
+  "is_default": true,
+  "created_time": {
+    "$date": "2025-08-09T16:23:22.582Z"
+  },
+  "updated_time": {
+    "$date": "2025-08-09T16:23:22.582Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "689709f5d9b69da3de537d38"
+  },
+  "model_name": "bge-m3:latest",
+  "model_type": "embedding",
+  "provider_type": "OLLAMA",
+  "base_url": "http://127.0.0.1:11434",
+  "token_number": 347248,
+  "is_default": true,
+  "created_time": {
+    "$date": "2025-08-09T16:42:29.904Z"
+  },
+  "updated_time": {
+    "$date": "2025-08-09T16:42:29.904Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "68a6893d81097af47e93130b"
+  },
+  "model_name": "qwen3:8b",
+  "model_type": "text",
+  "provider_type": "OLLAMA",
+  "base_url": "http://127.0.0.1:11434",
+  "token_number": 347248,
+  "is_default": true,
+  "created_time": {
+    "$date": "2025-08-21T02:49:33.836Z"
+  },
+  "updated_time": {
+    "$date": "2025-08-21T02:49:33.836Z"
+  },
+  "created_by": 1,
+  "updated_by": 2
+},
+{
+  "_id": {
+    "$oid": "68a69126db4fbf5be4e434ec"
+  },
+  "model_name": "qwen3:8b",
+  "model_type": "text",
+  "provider_type": "OLLAMA",
+  "base_url": "http://127.0.0.1:11434",
+  "token_number": 347248,
+  "is_default": true,
+  "created_time": {
+    "$date": "2025-08-21T03:23:18.275Z"
+  },
+  "updated_time": {
+    "$date": "2025-08-21T03:23:18.275Z"
+  },
+  "created_by": 1,
+  "updated_by": 2
+}]

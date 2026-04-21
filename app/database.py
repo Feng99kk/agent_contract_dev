@@ -47,7 +47,7 @@ class DatabaseManager:
 
     async def initialize(self):
         """初始化数据库连接"""
-        await self._init_postgres()
+        # await self._init_postgres()
         await self._init_mongodb()
 
     async def _init_postgres(self):

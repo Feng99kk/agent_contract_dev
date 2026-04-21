@@ -7,27 +7,15 @@ load_dotenv()
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Settings:
     # Ollama配置
-    OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://10.10.10.16:11434")
+    OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://10.10.10.243:11434")
     LLM_MODEL: str = os.getenv("LLM_MODEL", "qwen3:0.6b")
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "bge-m3:latest")
-    
-    # PostgreSQL配置
-    DB_HOST: str = os.getenv("DB_HOST", "10.10.10.18")
-    DB_PORT: int = int(os.getenv("DB_PORT", "45432"))
-    DB_NAME: str = os.getenv("DB_NAME", "bsk_dw")
-    DB_USER: str = os.getenv("DB_USER", "PGRoot")
-    DB_PASSWORD: str = os.getenv("DB_PASSWORD", "Admin_202505")
-    
+
     # API配置
     API_HOST: str = os.getenv("API_HOST", "0.0.0.0")
     API_PORT: int = int(os.getenv("API_PORT", "8000"))
     API_KEY: Optional[str] = os.getenv("API_KEY")
     
-    # 训练配置
-    TRAIN_ON_STARTUP: bool = os.getenv("TRAIN_ON_STARTUP", "True").lower() == "true"
-    TRAIN_DDL_DIR: str = os.getenv("TRAIN_DDL_DIR", "./training/ddl")
-    TRAIN_DOCUMENTS_DIR: str = os.getenv("TRAIN_DOCUMENTS_DIR", "./training/documents")
-    TRAIN_SQL_PAIRS_DIR: str = os.getenv("TRAIN_SQL_PAIRS_DIR", "./training/sql_pairs")
 
     # mongodb
     MONGO_DB_HOST: str = os.getenv("MONGO_DB_HOST","")
@@ -52,8 +40,6 @@ class Settings:
     REDIS_MAX_CONNECTIONS: int = int(os.getenv("REDIS_MAX_CONNECTIONS",10000))
     REDIS_SOCKET_TIMEOUT: int = int(os.getenv("REDIS_SOCKET_TIMEOUT",30))
     REDIS_SOCKET_CONNECT_TIMEOUT: int = int(os.getenv("REDIS_SOCKET_CONNECT_TIMEOUT",5))
-
-    TASK_TIMEOUT = int(os.getenv("TASK_TIMEOUT", 300))  # 5分钟默认超时
 
     # 文件上传
     MEDIA_URL = '/media/'

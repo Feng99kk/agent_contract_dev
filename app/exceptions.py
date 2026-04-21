@@ -1,4 +1,4 @@
-# app/exceptions.py
+# app/exception.py
 from fastapi import HTTPException, status
 from typing import Any, Dict, Optional
 

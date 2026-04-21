@@ -1,7 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import Optional, Any
 
-
 class ApiResponse(BaseModel):
     """
     通用API响应模型，适用于所有需要返回 status/message/data 结构的接口
@@ -19,13 +18,17 @@ class ApiResponse(BaseModel):
     page: Optional[Any] = Field(None, description="分页信息")
 
     model_config = {
+        # 关键修改1：允许从对象属性解析数据（对应旧版 orm_mode=True）
         "from_attributes": True,
+        # 关键修改2：允许 data/page 字段为任意类型（如嵌套字典、列表）
+        "arbitrary_types_allowed": True,
         "json_schema_extra": {
             "examples": [
                 {
                     "status": 200,
                     "message": "success",
-                    "data": {"id": "123", "name": "示例数据"}
+                    "data": {"id": "123", "name": "示例数据"},
+                    "page": {"pageSize": 10, "pageNum": 1}
                 },
                 {
                     "status": 404,

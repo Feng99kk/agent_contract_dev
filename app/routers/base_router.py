@@ -1,4 +1,3 @@
-from fastapi import APIRouter
 import logging
 import functools
 from typing import Callable
@@ -9,10 +8,8 @@ from abc import abstractmethod
 logger = logging.getLogger(__name__)
 class BaseRouter:
     """路由基类，提供统一的路由配置"""
-
     def __init__(self):
         self.router = APIRouter()
-
     @abstractmethod
     def _register_routes(self) -> APIRouter:
         """
@@ -20,18 +17,15 @@ class BaseRouter:
         This method should be implemented by subclasses to define their specific routes.
         """
         pass
-
     def get_router(self) -> APIRouter:
         """获取APIRouter实例"""
         return self.router
-
     def base_endpoint(self, func: Callable):
         """
         A decorator to wrap endpoints in a standard pattern:
          - error handling
          - response shaping
         """
-
         @functools.wraps(func)
         async def wrapper(*args, **kwargs):
             try:

@@ -1,5 +1,6 @@
 # main.py
 from fastapi import FastAPI
+from app.routers.file_save_router import SaveFileRouter
 from app.routers.system_query_router import SystemQueryRouter
 import logging.config
 import uvicorn
@@ -27,6 +28,7 @@ logger.addHandler(console_handler)
 app = FastAPI()
 # 挂载路由（确保每个路由模块中定义了 router 实例）
 app.include_router(SystemQueryRouter()._register_routes(), prefix="/api/v1/rag")
+app.include_router(SaveFileRouter()._register_routes(), prefix="/api/v1/file")        #文件上传minio，mysql存储相关信息
 
 # 健康检查端点
 

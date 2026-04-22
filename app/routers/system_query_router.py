@@ -19,7 +19,7 @@ logger = logging.getLogger("SystemQueryRouter")
 # --------------------------
 class SystemQueryRequest(BaseModel):
     """用户查询请求参数模型：严格校验输入格式"""
-    # question: Optional[str] = None  # 用户问题（合同法) ”）
+    question: Optional[str] = None  # 用户问题（合同法) ”）
     collection_name: Optional[str] = None
     class Config:
         json_schema_extra = {
@@ -34,16 +34,16 @@ class SystemQueryRequest(BaseModel):
 # --------------------------
 class SystemQueryRouter(BaseRouter):
     """NRS2002评分查询路由：对外提供HTTP接口"""
-
+    # 初始化方法
     def __init__(self):
         logger.info("Initializing SystemQueryRouter")
         super().__init__()
         # 注册路由
         self.router = self._register_routes()
-
+    # 注册路由
     def _register_routes(self):
         """注册所有路由并添加Swagger文档注解"""
-        # RAG查询接口
+        # 多集合查询接口
         self.router.post(
             "/queryRag",
             response_model=ApiResponse,
@@ -52,7 +52,7 @@ class SystemQueryRouter(BaseRouter):
             description="接收用户问题，通过向量检索匹配相关规则，调用Ollama生成结果",
             tags=["合同查询"]
         )(self.sys_contract_query)
-
+        # 多集合查询接口
         self.router.get(
             "/search",
             response_model=ApiResponse,
@@ -61,18 +61,18 @@ class SystemQueryRouter(BaseRouter):
             description="接收用户问题，通过向量检索匹配相关规则，调用Ollama生成结果",
             tags=["合同查询"]
         )(self.search)
-
+        # 文档分块向量入库接口
         self.router.post(
             "/saveChunk",
             response_model=ApiResponse,
             status_code=status.HTTP_200_OK,
-            summary="rag查询",
-            description="接收用户问题，通过向量检索匹配相关规则，调用Ollama生成结果",
-            tags=["合同查询"]
+            summary="文档分块向量入库",
+            description="将文档分块后向量入库",
+            tags=["文档分块向量入库"]
         )(self.save_chunk)
 
         return self.router
-
+    #多集合查询接口
     async def sys_contract_query(
             self,
             request: SystemQueryRequest
@@ -112,7 +112,7 @@ class SystemQueryRouter(BaseRouter):
         except Exception as e:
             logger.info(f"未知错误：{str(e)}")
             logger.error(f"未知错误：{str(e)}", exc_info=True)
-
+    #多集合查询接口
     async def search(
             self,  # 添加self参数，作为类方法的第一个参数
             question: str = Query(..., description="用户查询的问题，例如：劳动合同法中关于试用期的规定有哪些"),
@@ -194,6 +194,7 @@ class SystemQueryRouter(BaseRouter):
         finally:
             if query_service:
                 query_service.close()
+    #文档分块向量入库
     async def save_chunk(
             self,
             request: SystemQueryRequest

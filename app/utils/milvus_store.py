@@ -42,6 +42,7 @@ class MilvusStoreWrapper:
                     alias="default",
                     host=settings.MILVUS_HOST,
                     port=settings.MILVUS_PORT,
+                    db_name=settings.MILVUS_DB_NAME,
                     timeout=30  # 设置超时时间
                 )
                 logger.info(f"成功连接Milvus：{settings.MILVUS_HOST}:{settings.MILVUS_PORT}")
@@ -72,7 +73,7 @@ class MilvusStoreWrapper:
             utility.drop_collection(collection_name)
         # 检查并删除旧集合（如果结构不兼容）
         if utility.has_collection(collection_name):
-            existing_collection = Collection(collection_name)
+            existing_collection = Collection(collection_name, using="default")
             return existing_collection
 
         # 定义集合结构，关键修改：设置nullable=True

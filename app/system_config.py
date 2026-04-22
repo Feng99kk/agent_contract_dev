@@ -14,6 +14,7 @@ class Settings:
     MILVUS_PORT: int = 19530
     MILVUS_COLLECTION: str = "contract_milvus_collection"
     MILVUS_DIM: int = 1024  # bge-m3输出维度（正确，bge-m3的维度确实是1024）
+    MILVUS_DB_NAME: str = "test001"  # 新增：数据库名称配置
 
     # 检索器配置
     RETRIEVER_TOP_K: int = 5

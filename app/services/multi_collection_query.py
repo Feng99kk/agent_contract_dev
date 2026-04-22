@@ -25,8 +25,9 @@ COLLECTION_EXT_MAPPING = {
     "txt_documents_milvus": (["txt"], 0.95)     # 匹配file_ext == "txt"
 }
 
-
+#多集合查询服务
 class MultiCollectionQueryService:
+    # 构造函数
     def __init__(
             self,
             milvus_host: str = settings.MILVUS_HOST,
@@ -49,7 +50,7 @@ class MultiCollectionQueryService:
         self.embeddings = self._init_embeddings()
         self.llm = self._init_llm()
         self.vector_stores = self._init_vector_stores()  # 初始化时检查file_ext字段
-
+    # 嵌入模型初始化
     def _init_embeddings(self) -> OllamaEmbeddings:
         """初始化嵌入模型，验证向量维度"""
         try:
@@ -69,7 +70,7 @@ class MultiCollectionQueryService:
 
         except Exception as e:
             raise RAGException(500, f"嵌入模型初始化失败：{str(e)}")
-
+    # LLM初始化
     def _init_llm(self) -> OllamaLLM:
         """初始化LLM"""
         try:
@@ -93,7 +94,7 @@ class MultiCollectionQueryService:
             elif "model not found" in error_msg.lower():
                 error_msg = f"LLM模型不存在（需执行'ollama pull {self.llm_model}'）"
             raise RAGException(503, error_msg)
-
+    # 检查集合是否存在file_ext字段（用于存储文件扩展名）
     def _check_file_ext_field(self, collection_name: str, wrapper) -> bool:
         """检查集合是否存在file_ext字段（用于存储文件扩展名）"""
         coll_schema = wrapper.collection.schema
@@ -115,7 +116,7 @@ class MultiCollectionQueryService:
             "1. 在插入数据时，从file_name提取扩展名（如'json'）存储到file_ext字段；\n"
             "2. 新增file_ext字段（类型：String，长度：10），更新集合Schema。"
         )
-
+    # 向量存储初始化
     def _init_vector_stores(self) -> Dict[str, Any]:
         """初始化向量存储，检查file_ext字段，校验维度和索引"""
         vector_stores = {}
@@ -190,7 +191,7 @@ class MultiCollectionQueryService:
             raise RAGException(500, "所有目标集合均初始化失败，无法执行查询")
 
         return vector_stores
-
+    # 生成基于file_ext字段的精确匹配表达式
     def _get_file_filter_expr(self, collection_name: str) -> str:
         """生成基于file_ext字段的精确匹配表达式（避开LIKE限制）"""
         if collection_name not in COLLECTION_EXT_MAPPING:
@@ -201,7 +202,7 @@ class MultiCollectionQueryService:
         # 生成精确匹配表达式（如"file_ext in ['doc']"）
         ext_str = ", ".join([f"'{ext}'" for ext in ext_list])
         return f"file_ext in [{ext_str}]"
-
+    # 查询单个集合
     async def _query_single_collection(
             self,
             wrapper,
@@ -290,7 +291,7 @@ class MultiCollectionQueryService:
         except Exception as e:
             logger.error(f"集合{collection_name}查询失败：{str(e)}", exc_info=True)
             raise
-
+    # 多集合并行查询
     async def query_multiple_collections(
             self,
             query: str,
@@ -353,7 +354,7 @@ class MultiCollectionQueryService:
 
         logger.info(f"多集合查询完成：共{raw_output['total_raw_results']}个原始结果")
         return raw_output
-
+    # 规则化Rerank：L2相似度+文件权重+内容质量
     def _rerank_by_rules(self, query: str, raw_results: List[Dict[str, Any]], top_n: int = 10) -> List[Dict[str, Any]]:
         """规则化Rerank：L2相似度+文件权重+内容质量"""
         logger.info(f"规则化Rerank：{len(raw_results)}个原始结果 → Top-{top_n}")
@@ -383,7 +384,7 @@ class MultiCollectionQueryService:
         # 按总得分降序排序
         rerank_list.sort(key=lambda x: x["total_score"], reverse=True)
         return rerank_list[:top_n]
-
+    # LLM Rerank：语义相关性排序
     def _rerank_by_llm(self, query: str, raw_results: List[Dict[str, Any]], top_n: int = 10) -> List[Dict[str, Any]]:
         """LLM Rerank：语义相关性排序"""
         logger.info(f"LLM Rerank：{len(raw_results)}个原始结果 → Top-{top_n}")
@@ -435,14 +436,14 @@ class MultiCollectionQueryService:
             })
 
         return rerank_list[:top_n]
-
+    # 统一Rerank入口
     def rerank_results(self, query: str, raw_results: List[Dict[str, Any]], top_n: int = 10) -> List[Dict[str, Any]]:
         """统一Rerank入口"""
         if not raw_results:
             logger.warning("无原始结果可Rerank")
             return []
         return self._rerank_by_llm(query, raw_results, top_n) if self.use_llm_rerank else self._rerank_by_rules(query, raw_results, top_n)
-
+    # 生成LLM响应
     def generate_response(self, query: str, reranked_results: List[Dict[str, Any]], max_context_len: int = 4000) -> str:
         """生成LLM响应"""
         if not reranked_results:
@@ -493,7 +494,7 @@ class MultiCollectionQueryService:
             err_msg = f"LLM响应失败：{str(e)}"
             logger.error(err_msg, exc_info=True)
             return err_msg
-
+    # 多集合查询（参数未固定）
     async def query_rerank_response(
             self,
             query: str,
@@ -551,7 +552,7 @@ class MultiCollectionQueryService:
             "response": response,
             "status": "success" if formatted_reranked else "no_result"
         }
-
+    # 多集合查询（参数固定）
     async def query_rag(self,user_question: str,user_filter: Optional[Dict[str, Any]] = None):
         try:
             logger.info("=" * 60)
@@ -603,8 +604,7 @@ class MultiCollectionQueryService:
         except Exception as e:
             logger.error(f"\n未知错误：{str(e)}", exc_info=True)
             logger.info(f"\n未知错误：{str(e)}")
-
-    # 2. 添加close方法，用于释放资源
+    # 添加close方法，用于释放资源
     def close(self):
         """释放Milvus集合资源和关闭连接"""
         """释放资源"""
